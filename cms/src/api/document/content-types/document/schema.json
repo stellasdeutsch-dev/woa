@@ -4,7 +4,7 @@
   "info": {
     "singularName": "document",
     "pluralName": "documents",
-    "displayName": "12 · Documents",
+    "displayName": "Documents",
     "description": "Library of PDF and Office files linked from the site. A new file here replaces it on every page"
   },
   "options": {

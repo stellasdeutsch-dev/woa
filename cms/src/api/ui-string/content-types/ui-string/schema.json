@@ -4,7 +4,7 @@
   "info": {
     "singularName": "ui-string",
     "pluralName": "ui-strings",
-    "displayName": "09 · Interface texts",
+    "displayName": "Interface texts",
     "description": "Service words: Search, Close, Menu…"
   },
   "options": {
@@ -30,6 +30,14 @@
       "pluginOptions": {
         "i18n": {
           "localized": true
+        }
+      }
+    },
+    "appears_on": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
         }
       }
     },

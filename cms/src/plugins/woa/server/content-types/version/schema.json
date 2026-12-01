@@ -4,7 +4,7 @@
   "info": {
     "singularName": "version",
     "pluralName": "versions",
-    "displayName": "99 · Content versions",
+    "displayName": "Content versions",
     "description": "Copies of entries before each change; restore from the History panel of the entry (written automatically)"
   },
   "options": {

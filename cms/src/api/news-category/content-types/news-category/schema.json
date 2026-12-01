@@ -4,7 +4,7 @@
   "info": {
     "singularName": "news-category",
     "pluralName": "news-categories",
-    "displayName": "70 · List · News categories",
+    "displayName": "News categories",
     "description": "Categories editors can give to news"
   },
   "options": {

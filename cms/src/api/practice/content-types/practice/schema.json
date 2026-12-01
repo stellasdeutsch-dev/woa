@@ -4,7 +4,7 @@
   "info": {
     "singularName": "practice",
     "pluralName": "practices",
-    "displayName": "03 · Best Practices",
+    "displayName": "Best Practices",
     "description": "NOA best practice stories"
   },
   "options": {
@@ -26,7 +26,6 @@
     },
     "path": {
       "type": "string",
-      "required": true,
       "pluginOptions": {
         "i18n": {
           "localized": true

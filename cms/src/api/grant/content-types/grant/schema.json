@@ -4,7 +4,7 @@
   "info": {
     "singularName": "grant",
     "pluralName": "grants",
-    "displayName": "15 · Grants",
+    "displayName": "Grants",
     "description": "Grant programmes with status and deadline, each linked to its page"
   },
   "options": {

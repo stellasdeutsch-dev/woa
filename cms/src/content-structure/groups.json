@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "sections": {
+    "collectionTypes": {
+      "groups": [
+        {
+          "id": "website",
+          "name": "Pages and news",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::page.page"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::news-item.news-item"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::practice.practice"
+            }
+          ]
+        },
+        {
+          "id": "library",
+          "name": "Library",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::document.document"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::video.video"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::faq.faq"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::event.event"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::grant.grant"
+            }
+          ]
+        },
+        {
+          "id": "people",
+          "name": "People",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::noa.noa"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::leader.leader"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::honorary-member.honorary-member"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::partner.partner"
+            }
+          ]
+        },
+        {
+          "id": "menu",
+          "name": "Menu and texts",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::nav-item.nav-item"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::ui-string.ui-string"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::redirect.redirect"
+            }
+          ]
+        },
+        {
+          "id": "inbox",
+          "name": "Forms and newsletter",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::form-submission.form-submission"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::subscriber.subscriber"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::form.form"
+            }
+          ]
+        },
+        {
+          "id": "lists",
+          "name": "Lists",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "api::news-category.news-category"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::document-category.document-category"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::country.country"
+            },
+            {
+              "type": "contentType",
+              "uid": "api::event-type.event-type"
+            }
+          ]
+        },
+        {
+          "id": "records",
+          "name": "Change records",
+          "parent": null,
+          "children": [
+            {
+              "type": "contentType",
+              "uid": "plugin::woa.audit"
+            },
+            {
+              "type": "contentType",
+              "uid": "plugin::woa.review-log"
+            },
+            {
+              "type": "contentType",
+              "uid": "plugin::woa.version"
+            }
+          ]
+        }
+      ]
+    },
+    "singleTypes": {
+      "groups": []
+    }
+  }
+}

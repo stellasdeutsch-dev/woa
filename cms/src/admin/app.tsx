@@ -1,13 +1,24 @@
 import type { StrapiApp } from '@strapi/strapi/admin';
-import { ChartBubble, Bell, WarningCircle, CheckCircle, Rocket, Eye, Earth, Layout } from '@strapi/icons';
+import { ChartBubble, Bell, WarningCircle, CheckCircle, Rocket, Eye, Earth, Layout, Lightning } from '@strapi/icons';
 import Logo from './extensions/logo.png';
 import HistoryPanel from './woa/panels/History';
+import AnswersPanel from './woa/panels/Answers';
+import { watchContentManagerLanding, LandingRedirect } from './woa/landing';
 
 const T = (id: string, defaultMessage: string) => ({ id: `woa.${id}`, defaultMessage });
 
 // Light theme by default. Strapi reads STRAPI_THEME when the admin store is created (after this module loads)
 // and falls back to the system setting; a theme picked in Profile is saved there and still wins.
 try { if (!localStorage.getItem('STRAPI_THEME')) localStorage.setItem('STRAPI_THEME', 'light'); } catch {}
+watchContentManagerLanding();
+// Strapi keeps the columns of each list in the browser; when the WOA list layout changes, forget the old choice once
+try {
+  const LAYOUT = '2';
+  if (localStorage.getItem('WOA_LIST_LAYOUT') !== LAYOUT) {
+    Object.keys(localStorage).filter(k => k.startsWith('STRAPI_LIST_VIEW_DISPLAYED_HEADERS:')).forEach(k => localStorage.removeItem(k));
+    localStorage.setItem('WOA_LIST_LAYOUT', LAYOUT);
+  }
+} catch {}
 
 export default {
   config: {
@@ -26,6 +37,7 @@ export default {
         'Auth.form.welcome.subtitle': 'Log in to manage the content of the WOA website',
         'HomePage.head.title': 'WOA Admin',
         'HomePage.header.subtitle': 'Content of the WOA website in English, French and Spanish',
+        'woa.start': 'Quick start',
       },
       ru: {
         'app.components.LeftMenu.navbrand.title': 'WOA Admin',
@@ -34,7 +46,7 @@ export default {
         'Auth.form.welcome.subtitle': 'Вход в управление сайтом WOA',
         'HomePage.head.title': 'WOA Admin',
         'HomePage.header.subtitle': 'Сайт WOA на английском, французском и испанском',
-        'woa.site': 'Контент сайта', 'woa.attention': 'Требует внимания', 'woa.review': 'Ждёт проверки', 'woa.notifications': 'Уведомления',
+        'woa.start': 'Быстрый старт', 'woa.site': 'Контент сайта', 'woa.attention': 'Требует внимания', 'woa.review': 'Ждёт проверки', 'woa.notifications': 'Уведомления',
         'woa.publishing': 'Публикация и копии', 'woa.visitors': 'Посетители', 'woa.translations': 'Переводы', 'woa.analytics': 'Аналитика', 'woa.open': 'Открыть',
       },
     },
@@ -63,6 +75,7 @@ export default {
       Component: () => import('./woa/pages/Analytics'),
     });
     app.widgets.register([
+      { id: 'woa-start', icon: Lightning, title: T('start', 'Quick start'), component: async () => (await import('./woa/widgets/QuickStart')).default },
       { id: 'woa-site', icon: Layout, title: T('site', 'Site content'), component: async () => (await import('./woa/widgets/SiteContent')).default },
       { id: 'woa-attention', icon: WarningCircle, title: T('attention', 'Needs attention'), component: async () => (await import('./woa/widgets/Attention')).default },
       { id: 'woa-review', icon: CheckCircle, title: T('review', 'Awaiting review'), component: async () => (await import('./woa/widgets/Review')).default },
@@ -73,7 +86,9 @@ export default {
     ]);
   },
   bootstrap(app: StrapiApp) {
-    // "History" panel next to every entry: earlier versions with a restore button
-    (app.getPlugin('content-manager') as any).apis.addEditViewSidePanel([HistoryPanel]);
+    // Panels next to an entry: the answers of a form submission, and History (earlier versions with a restore button)
+    const cm = app.getPlugin('content-manager') as any;
+    cm.apis.addEditViewSidePanel([AnswersPanel, HistoryPanel]);
+    cm.injectComponent('listView', 'actions', { name: 'woa-landing', Component: LandingRedirect });
   },
 };

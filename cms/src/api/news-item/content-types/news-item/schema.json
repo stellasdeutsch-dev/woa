@@ -4,7 +4,7 @@
   "info": {
     "singularName": "news-item",
     "pluralName": "news-items",
-    "displayName": "02 · News",
+    "displayName": "News",
     "description": "News articles"
   },
   "options": {
@@ -26,7 +26,6 @@
     },
     "path": {
       "type": "string",
-      "required": true,
       "pluginOptions": {
         "i18n": {
           "localized": true

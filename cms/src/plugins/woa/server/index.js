@@ -141,9 +141,16 @@ const controllers = {
       }
       const noas = await strapi.db.query('api::noa.noa').findMany({ where: { publishedAt: null, locale: 'en' }, populate: { fields: true }, limit: 1000 });
       items.push({ id: 'noa-email', label: 'NOAs without an email address', count: noas.filter(n => !(n.fields || []).some(f => /mail/i.test(f.label) && (f.value || '').trim())).length, href: listUrl('api::noa.noa', 'en') });
-      const fresh = await strapi.db.query('api::form-submission.form-submission').count({ where: { status: 'new' } });
-      items.push({ id: 'forms-new', label: 'new form submissions', count: fresh, href: "/content-manager/collection-types/api::form-submission.form-submission?page=1&pageSize=20&filters[$and][0][status][$eq]=new" });
+      const fresh = await strapi.db.query('api::form-submission.form-submission').count({ where: { reply_status: 'new' } });
+      items.push({ id: 'forms-new', label: 'new form submissions', count: fresh, href: "/content-manager/collection-types/api::form-submission.form-submission?page=1&pageSize=20&filters[$and][0][reply_status][$eq]=new" });
       ctx.body = { items };
+    },
+    // "Quick start" widget: small counts next to the editor's main tasks
+    async start(ctx) {
+      const newSubmissions = await strapi.db.query('api::form-submission.form-submission').count({ where: { reply_status: 'new' } });
+      let awaitingReview = 0;
+      for (const t of REVIEWABLE) awaitingReview += await strapi.db.query(t.uid).count({ where: { publishedAt: null, review_status: 'needs_review' } });
+      ctx.body = { newSubmissions, awaitingReview };
     },
     async review(ctx) {
       const out = [];
@@ -204,7 +211,7 @@ const controllers = {
 const admin = (method, p, handler) => ({ method, path: p, handler, config: { policies: ['admin::isAuthenticatedAdmin'] } });
 const routes = {
   admin: { type: 'admin', routes: [
-    admin('GET', '/overview', 'dash.overview'), admin('GET', '/attention', 'dash.attention'), admin('GET', '/review', 'dash.review'),
+    admin('GET', '/overview', 'dash.overview'), admin('GET', '/attention', 'dash.attention'), admin('GET', '/review', 'dash.review'), admin('GET', '/start', 'dash.start'),
     admin('GET', '/notifications', 'dash.notifications'), admin('POST', '/notifications/read', 'dash.readNotifications'), admin('DELETE', '/notifications', 'dash.clearNotifications'),
     admin('GET', '/deploy', 'dash.deployStatus'), admin('POST', '/deploy', 'dash.deploy'),
     admin('GET', '/backups', 'dash.backups'), admin('POST', '/backups', 'dash.backupNow'),

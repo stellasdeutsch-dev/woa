@@ -4,7 +4,7 @@
   "info": {
     "singularName": "country",
     "pluralName": "countries",
-    "displayName": "72 · List · Countries",
+    "displayName": "Countries",
     "description": "Countries with their names in English, French and Spanish"
   },
   "options": {

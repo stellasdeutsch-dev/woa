@@ -484,7 +484,7 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
   collectionName: 'countries';
   info: {
     description: 'Countries with their names in English, French and Spanish';
-    displayName: '72 \u00B7 List \u00B7 Countries';
+    displayName: 'Countries';
     pluralName: 'countries';
     singularName: 'country';
   };
@@ -531,7 +531,7 @@ export interface ApiDocumentCategoryDocumentCategory
   collectionName: 'document_categories';
   info: {
     description: 'Groups of the document library';
-    displayName: '71 \u00B7 List \u00B7 Document categories';
+    displayName: 'Document categories';
     pluralName: 'document-categories';
     singularName: 'document-category';
   };
@@ -586,7 +586,7 @@ export interface ApiDocumentDocument extends Struct.CollectionTypeSchema {
   collectionName: 'documents';
   info: {
     description: 'Library of PDF and Office files linked from the site. A new file here replaces it on every page';
-    displayName: '12 \u00B7 Documents';
+    displayName: 'Documents';
     pluralName: 'documents';
     singularName: 'document';
   };
@@ -624,7 +624,7 @@ export interface ApiEventTypeEventType extends Struct.CollectionTypeSchema {
   collectionName: 'event_types';
   info: {
     description: 'Kinds of events';
-    displayName: '73 \u00B7 List \u00B7 Event types';
+    displayName: 'Event types';
     pluralName: 'event-types';
     singularName: 'event-type';
   };
@@ -676,7 +676,7 @@ export interface ApiEventEvent extends Struct.CollectionTypeSchema {
   collectionName: 'events';
   info: {
     description: 'OLY House programme and other events, each linked to its page';
-    displayName: '14 \u00B7 Events';
+    displayName: 'Events';
     pluralName: 'events';
     singularName: 'event';
   };
@@ -769,7 +769,7 @@ export interface ApiFaqFaq extends Struct.CollectionTypeSchema {
   collectionName: 'faqs';
   info: {
     description: 'Questions and answers. The World Olympians Forum FAQ page is built from these entries';
-    displayName: '13 \u00B7 FAQ';
+    displayName: 'FAQ';
     pluralName: 'faqs';
     singularName: 'faq';
   };
@@ -824,7 +824,7 @@ export interface ApiFormSubmissionFormSubmission
   collectionName: 'form_submissions';
   info: {
     description: 'What visitors sent through the site forms';
-    displayName: '92 \u00B7 Form submissions';
+    displayName: 'Form submissions';
     pluralName: 'form-submissions';
     singularName: 'form-submission';
   };
@@ -850,7 +850,7 @@ export interface ApiFormSubmissionFormSubmission
     note: Schema.Attribute.Text;
     page: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    status: Schema.Attribute.Enumeration<
+    reply_status: Schema.Attribute.Enumeration<
       ['new', 'in_progress', 'answered', 'spam']
     > &
       Schema.Attribute.DefaultTo<'new'>;
@@ -864,7 +864,7 @@ export interface ApiFormForm extends Struct.CollectionTypeSchema {
   collectionName: 'forms';
   info: {
     description: 'Forms on the site: fields, who receives the answers, the thank-you text';
-    displayName: '91 \u00B7 Forms';
+    displayName: 'Forms';
     pluralName: 'forms';
     singularName: 'form';
   };
@@ -945,7 +945,7 @@ export interface ApiGrantGrant extends Struct.CollectionTypeSchema {
   collectionName: 'grants';
   info: {
     description: 'Grant programmes with status and deadline, each linked to its page';
-    displayName: '15 \u00B7 Grants';
+    displayName: 'Grants';
     pluralName: 'grants';
     singularName: 'grant';
   };
@@ -1025,7 +1025,7 @@ export interface ApiHonoraryMemberHonoraryMember
   collectionName: 'honorary_members';
   info: {
     description: 'Founder, honorary presidents and members';
-    displayName: '06 \u00B7 Honorary Members';
+    displayName: 'Honorary Members';
     pluralName: 'honorary-members';
     singularName: 'honorary-member';
   };
@@ -1077,7 +1077,7 @@ export interface ApiLeaderLeader extends Struct.CollectionTypeSchema {
   collectionName: 'leaders';
   info: {
     description: 'Executive Committee members with biographies';
-    displayName: '05 \u00B7 Executive Committee';
+    displayName: 'Executive Committee';
     pluralName: 'leaders';
     singularName: 'leader';
   };
@@ -1165,7 +1165,7 @@ export interface ApiNavItemNavItem extends Struct.CollectionTypeSchema {
   collectionName: 'nav_items';
   info: {
     description: 'Main menu: four sections and their pages';
-    displayName: '08 \u00B7 Menu';
+    displayName: 'Menu';
     pluralName: 'nav-items';
     singularName: 'nav-item';
   };
@@ -1227,7 +1227,7 @@ export interface ApiNewsCategoryNewsCategory
   collectionName: 'news_categories';
   info: {
     description: 'Categories editors can give to news';
-    displayName: '70 \u00B7 List \u00B7 News categories';
+    displayName: 'News categories';
     pluralName: 'news-categories';
     singularName: 'news-category';
   };
@@ -1273,7 +1273,7 @@ export interface ApiNewsItemNewsItem extends Struct.CollectionTypeSchema {
   collectionName: 'news_items';
   info: {
     description: 'News articles';
-    displayName: '02 \u00B7 News';
+    displayName: 'News';
     pluralName: 'news-items';
     singularName: 'news-item';
   };
@@ -1377,7 +1377,6 @@ export interface ApiNewsItemNewsItem extends Struct.CollectionTypeSchema {
         };
       }>;
     path: Schema.Attribute.String &
-      Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -1445,7 +1444,7 @@ export interface ApiNoaNoa extends Struct.CollectionTypeSchema {
   collectionName: 'noas';
   info: {
     description: 'National Olympians Associations: directory entries';
-    displayName: '04 \u00B7 NOAs';
+    displayName: 'NOAs';
     pluralName: 'noas';
     singularName: 'noa';
   };
@@ -1542,7 +1541,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
     description: 'Site pages: About, Olympism, Grants, NOA Guide chapters, OLY House\u2026';
-    displayName: '01 \u00B7 Pages';
+    displayName: 'Pages';
     pluralName: 'pages';
     singularName: 'page';
   };
@@ -1671,7 +1670,7 @@ export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
   collectionName: 'partners';
   info: {
     description: 'Partners and programmes run with them';
-    displayName: '16 \u00B7 Partners';
+    displayName: 'Partners';
     pluralName: 'partners';
     singularName: 'partner';
   };
@@ -1741,7 +1740,7 @@ export interface ApiPracticePractice extends Struct.CollectionTypeSchema {
   collectionName: 'practices';
   info: {
     description: 'NOA best practice stories';
-    displayName: '03 \u00B7 Best Practices';
+    displayName: 'Best Practices';
     pluralName: 'practices';
     singularName: 'practice';
   };
@@ -1823,7 +1822,6 @@ export interface ApiPracticePractice extends Struct.CollectionTypeSchema {
         };
       }>;
     path: Schema.Attribute.String &
-      Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -1897,7 +1895,7 @@ export interface ApiRedirectRedirect extends Struct.CollectionTypeSchema {
   collectionName: 'redirects';
   info: {
     description: 'Old addresses that lead to a new page';
-    displayName: '07 \u00B7 Redirects';
+    displayName: 'Redirects';
     pluralName: 'redirects';
     singularName: 'redirect';
   };
@@ -1950,7 +1948,7 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
   collectionName: 'site_settings';
   info: {
     description: 'Contact email and social links';
-    displayName: '10 \u00B7 Site settings';
+    displayName: 'Site settings';
     pluralName: 'site-settings';
     singularName: 'site-setting';
   };
@@ -1980,7 +1978,7 @@ export interface ApiSubscriberSubscriber extends Struct.CollectionTypeSchema {
   collectionName: 'subscribers';
   info: {
     description: 'People who agreed to receive the newsletter';
-    displayName: '93 \u00B7 Newsletter subscribers';
+    displayName: 'Subscribers';
     pluralName: 'subscribers';
     singularName: 'subscriber';
   };
@@ -2005,7 +2003,7 @@ export interface ApiSubscriberSubscriber extends Struct.CollectionTypeSchema {
     name: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     source: Schema.Attribute.String;
-    status: Schema.Attribute.Enumeration<['subscribed', 'unsubscribed']> &
+    subscription: Schema.Attribute.Enumeration<['subscribed', 'unsubscribed']> &
       Schema.Attribute.DefaultTo<'subscribed'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -2017,7 +2015,7 @@ export interface ApiUiStringUiString extends Struct.CollectionTypeSchema {
   collectionName: 'ui_strings';
   info: {
     description: 'Service words: Search, Close, Menu\u2026';
-    displayName: '09 \u00B7 Interface texts';
+    displayName: 'Interface texts';
     pluralName: 'ui-strings';
     singularName: 'ui-string';
   };
@@ -2030,6 +2028,12 @@ export interface ApiUiStringUiString extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    appears_on: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -2069,7 +2073,7 @@ export interface ApiVideoVideo extends Struct.CollectionTypeSchema {
   collectionName: 'videos';
   info: {
     description: 'YouTube videos used on the site';
-    displayName: '11 \u00B7 Videos';
+    displayName: 'Videos';
     pluralName: 'videos';
     singularName: 'video';
   };
@@ -2578,6 +2582,11 @@ export interface PluginUsersPermissionsUser
     draftAndPublish: false;
     timestamps: true;
   };
+  pluginOptions: {
+    'content-manager': {
+      visible: false;
+    };
+  };
   attributes: {
     blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
@@ -2624,7 +2633,7 @@ export interface PluginWoaAudit extends Struct.CollectionTypeSchema {
   collectionName: 'woa_audit';
   info: {
     description: 'Who changed what and when (written automatically)';
-    displayName: '97 \u00B7 Audit log';
+    displayName: 'Audit log';
     pluralName: 'audits';
     singularName: 'audit';
   };
@@ -2771,7 +2780,7 @@ export interface PluginWoaReviewLog extends Struct.CollectionTypeSchema {
   collectionName: 'woa_review_log';
   info: {
     description: 'Every change of a review status (written automatically)';
-    displayName: '98 \u00B7 Review log';
+    displayName: 'Review log';
     pluralName: 'review-logs';
     singularName: 'review-log';
   };
@@ -2816,7 +2825,7 @@ export interface PluginWoaVersion extends Struct.CollectionTypeSchema {
   collectionName: 'woa_versions';
   info: {
     description: 'Copies of entries before each change; restore from the History panel of the entry (written automatically)';
-    displayName: '99 \u00B7 Content versions';
+    displayName: 'Content versions';
     pluralName: 'versions';
     singularName: 'version';
   };

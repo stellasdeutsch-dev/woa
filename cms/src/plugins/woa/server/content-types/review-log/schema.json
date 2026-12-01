@@ -4,7 +4,7 @@
   "info": {
     "singularName": "review-log",
     "pluralName": "review-logs",
-    "displayName": "98 · Review log",
+    "displayName": "Review log",
     "description": "Every change of a review status (written automatically)"
   },
   "options": {

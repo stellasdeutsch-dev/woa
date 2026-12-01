@@ -4,7 +4,7 @@
   "info": {
     "singularName": "subscriber",
     "pluralName": "subscribers",
-    "displayName": "93 · Newsletter subscribers",
+    "displayName": "Subscribers",
     "description": "People who agreed to receive the newsletter"
   },
   "options": {
@@ -23,7 +23,7 @@
     "lang": {
       "type": "string"
     },
-    "status": {
+    "subscription": {
       "type": "enumeration",
       "enum": [
         "subscribed",

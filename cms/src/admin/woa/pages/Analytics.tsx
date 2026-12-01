@@ -271,7 +271,7 @@ function Health({ data }: { data: R }) {
   return (
     <Flex direction="column" alignItems="stretch" gap={5}>
       <Card title="Addresses that were not found (404)">
-        <Box paddingBottom={3}><Muted>Old links and typos lead here. Add a redirect in 07 · Redirects so visitors reach the right page.</Muted></Box>
+        <Box paddingBottom={3}><Muted>Old links and typos lead here. Add a redirect in Content Manager → Menu and texts → Redirects so visitors reach the right page.</Muted></Box>
         {!data.notFound.length ? <Muted>No broken addresses in this period</Muted> : (
           <Table colCount={5} rowCount={data.notFound.length + 1}>
             <Thead><Tr>{['Address', 'Hits', 'Came from', 'Last seen', 'Redirect'].map(h => <Th key={h}><Typography variant="sigma">{h}</Typography></Th>)}</Tr></Thead>

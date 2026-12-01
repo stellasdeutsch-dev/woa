@@ -4,7 +4,7 @@
   "info": {
     "singularName": "form-submission",
     "pluralName": "form-submissions",
-    "displayName": "92 · Form submissions",
+    "displayName": "Form submissions",
     "description": "What visitors sent through the site forms"
   },
   "options": {
@@ -35,7 +35,7 @@
     "data": {
       "type": "json"
     },
-    "status": {
+    "reply_status": {
       "type": "enumeration",
       "enum": [
         "new",

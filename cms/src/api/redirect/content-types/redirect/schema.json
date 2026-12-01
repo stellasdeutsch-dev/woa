@@ -4,7 +4,7 @@
   "info": {
     "singularName": "redirect",
     "pluralName": "redirects",
-    "displayName": "07 · Redirects",
+    "displayName": "Redirects",
     "description": "Old addresses that lead to a new page"
   },
   "options": {
