@@ -319,7 +319,12 @@ const ROLE_PLAN: Record<string, { description: string; cm: [string[], string[]][
 const ROLES_VERSION = 'roles-v2';
 async function setupRoles(strapi: Core.Strapi) {
   const st = strapi.store({ type: 'plugin', name: 'woa' });
-  if (await st.get({ key: ROLES_VERSION })) return;
+  // skip only when this version ran on this database: copied content can carry the flag without the permissions
+  if (await st.get({ key: ROLES_VERSION })) {
+    const editor = await strapi.db.query('admin::role').findOne({ where: { code: 'strapi-editor' } });
+    const has = editor && (await strapi.db.query('admin::permission').count({ where: { role: editor.id, action: 'plugin::content-manager.explorer.publish', subject: 'api::page.page' } }));
+    if (has) return;
+  }
   const { actionProvider } = strapi.service('admin::permission');
   const ctService = strapi.service('admin::content-type');
   const roleService = strapi.service('admin::role');

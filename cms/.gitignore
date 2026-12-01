@@ -132,3 +132,6 @@ build
 # WOA
 backups/
 .strapi/
+
+# secrets for the hosted admin (Hugging Face Space secret WOA_ENV)
+.env.huggingface
