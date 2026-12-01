@@ -138,7 +138,7 @@ The whole site was moved into Strapi 5 (folder `cms/`, instructions in `cms/READ
   - a backup is created, protected routes answer 401 without sign-in;
   - test edits and visits were deleted.
 - **Not done:**
-  - the Strapi Cloud project was not created: Cloud has only paid plans; your choice of plan and payment are needed. Steps in `cms/README.md`, section "Deploy to Strapi Cloud";
+  - the Strapi Cloud project was not created: Cloud has only paid plans; your choice of plan and payment are needed. Steps in `cms/README.md`, section "Deploying to Strapi Cloud";
   - the WYSIWYG HTML editor (CKEditor) needs a licence key; for now the built-in editor with preview is used.
 
 ## Addendum 15.11.2026: extended analytics in the CMS
