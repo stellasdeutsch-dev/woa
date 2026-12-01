@@ -207,7 +207,7 @@ New page "About WOA — scroll stories (15 variants)" (64:2). Each variant has 4
 ## 01.12.2026: "what to improve" research as a separate page
 - New page "Research: what to improve" (101:2), report 103:2, in English. Blocks: six headline numbers, 55 items by priority (P0–P3 bars), a table of 16 build defects (103:77), a table of 21 improvements with no visual change (103:248), 18 design change cards (104:2) with "Now on WOA" screenshots and an example from a comparable site, 14 questions for WOA (105:2), an "off the shelf or new work" table (105:81), two blocks on strengths and the limits of the research (105:135).
 - Screenshots: 33 of 34 (the Athlete365 page did not open in the automated browser, its frame is removed). The BEAA screenshot shows a cookie banner.
-- Full text with 159 source links: the Russian-language report in `reports/` (titled "What to improve on the WOA site"), notes on eight topics in `research_notes/`. Site frames unchanged.
+- Full text with 159 source links: the report `reports/what-to-improve-on-the-woa-site.md`, notes on eight topics in `research_notes/what-to-improve-on-the-woa-site/`. Site frames unchanged.
 
 ## 01.12.2026: P0 fixes from the research
 - Site frames unchanged. The only visible change is one new form state: if sending fails, a line with a bell icon "Your message could not be sent…" and a link to the olympians.org form appear under the fields (same style as the "Thank you, your message has been sent." line); what was typed stays. Figma does not have this state, nor the state after sending.
