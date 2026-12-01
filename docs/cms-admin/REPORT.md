@@ -26,6 +26,8 @@ Note: Strapi 5 reserves the attribute name `status`, and the admin silently drop
 - `CMS_URL=http://localhost:1337 node scripts/cms-pull.mjs --check`: the output is byte-identical before and after. The 7 differences it shows existed before this change, because the local CMS database is older than the last site commit.
 - `npm run build` (site): passes with the same 2,739 pages. `npm --prefix cms run build` (admin): passes.
 
+Editors and Authors do not see "Deploy" (Strapi Cloud instructions) in the left bar; Super Admin does.
+
 Not checked: Strapi Cloud deployment; the admin at phone width; French and Spanish admin interface languages.
 
 ## Screenshots

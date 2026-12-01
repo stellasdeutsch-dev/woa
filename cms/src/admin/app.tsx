@@ -66,6 +66,10 @@ export default {
     },
   },
   register(app: StrapiApp) {
+    // "Deploy" (Strapi Cloud instructions) is for whoever runs the server: shown only to admins who manage users.
+    // Plugins register their menu links before this runs, so the Cloud link is already in the menu here.
+    const deploy = (app as any).router?.menu?.find((l: any) => l.to === 'plugins/cloud');
+    if (deploy) deploy.permissions = [{ action: 'admin::users.read', subject: null }];
     app.addMenuLink({
       to: '/woa-analytics',
       icon: ChartBubble,
