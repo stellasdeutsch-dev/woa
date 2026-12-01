@@ -858,6 +858,11 @@ dialog::backdrop { opacity: var(--swipe-bd, 1); }
 .form-done { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4) 0; }
 .form-done .icon { flex: none; width: 28px; height: 28px; }
 .form-done p { margin: 0; font-weight: 600; }
+.form-error { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px var(--sp-3); align-items: start; padding: var(--sp-4) 0; grid-column: 1 / -1; }
+.form-error .icon { width: 28px; height: 28px; }
+.form-error p { margin: 0; font-weight: 600; }
+.form-error a { grid-column: 2; }
+.form-error:focus { outline: none; }
 .hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ===== One rhythm, one card style (techniques from the Bolashak redesign, 21.11.2026) ===== */

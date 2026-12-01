@@ -51,6 +51,15 @@ function tidyForms($: cheerio.CheerioAPI, r: cheerio.Cheerio<any>) {
   const ids = new Set<string>(r.find('[id]').map((_, e) => $(e).attr('id')).get());
   r.find('form').each((_, f) => {
     const $f = $(f);
+    // the browser checks required fields before sending (the original OLY form switched this off)
+    $f.removeAttr('novalidate');
+    $f.find('input').filter((_, i) => /e-?mail/i.test($(i).attr('name') || '') && /^(text|)$/.test($(i).attr('type') || '')).attr('type', 'email');
+    // a group of checkboxes with "required" on its first box only would demand that box; the page script checks "at least one" instead
+    const groups = new Map<string, any[]>();
+    $f.find('input[type=checkbox][name]').each((_, c) => { const n = $(c).attr('name')!; groups.set(n, [...(groups.get(n) || []), c]); });
+    for (const [, boxes] of groups) if (boxes.length > 1 && boxes.some(b => $(b).attr('required') !== undefined)) { boxes.forEach(b => $(b).removeAttr('required')); $(boxes[0]).attr('data-group-required', ''); }
+    // a form with nothing required (Contact) still needs a way to answer: its email field and message are required
+    if (!$f.find('[required]').length) { $f.find('input[type=email]').first().attr('required', ''); $f.find('textarea').first().attr('required', ''); }
     $f.find('label').each((_, l) => {
       const $l = $(l);
       if ($l.find('input,select,textarea').length) { $l.addClass('field-check'); return; }
@@ -119,6 +128,7 @@ export function prose(html: string, opts: { toc?: boolean; visual?: boolean; leg
   const $ = cheerio.load(`<div id="r">${b(html)}</div>`, null, false);
   const r = $('#r');
   fixLinks($, r);
+  r.find('img[src]').each((_, im) => { const $i = $(im); if ($i.attr('width') || $i.attr('height')) return; const sz = imgSize($i.attr('src')); if (sz) $i.attr('width', String(sz.w)).attr('height', String(sz.h)); });
   r.find('div.video[data-yt]').each((_, el) => { $(el).replaceWith(videoHtml($(el).attr('data-yt')!, opts.lang)); });
   r.find('div.video[data-fb]').each((_, el) => {
     const src = decodeURIComponent($(el).attr('data-fb')!);
@@ -192,7 +202,7 @@ export function prose(html: string, opts: { toc?: boolean; visual?: boolean; leg
 
 export const textOf = (html: string) => cheerio.load(html).text().replace(/\s+/g, ' ').trim();
 // summary for search results: the page's own one, or the first sentences of its text cut at a word (~155 characters)
-export const summaryOf = (html: string) => { const t = textOf(html); if (t.length <= 155) return t || undefined; const cut = t.slice(0, 155); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–-]$/, '') + '…'; };
+export const summaryOf = (html: string) => { const $s = cheerio.load(html); $s('form, script, style, table, figure, .video').remove(); const t = $s.root().text().replace(/\s+/g, ' ').trim(); if (t.length <= 155) return t || undefined; const cut = t.slice(0, 155); return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:–-]$/, '') + '…'; };
 // a few scraped summaries start with the original site's "Skip to main content" link text: those fall back to the text
 export const pageDesc = (p: { desc?: string; body: string }) => (p.desc && !/skip to main content/i.test(p.desc) ? p.desc.trim() : summaryOf(p.body)?.replace(/^skip to main content\s*/i, ''));
 
@@ -208,6 +218,8 @@ export const imgOk = (src?: string | null) => {
 let imgWidths: Record<string, { w: number; c: string | null } | number> | null = null;
 const imgInfo = (p: string) => { if (!imgWidths) { try { imgWidths = JSON.parse(fs.readFileSync('public/_img/manifest.json', 'utf8')); } catch { imgWidths = {}; } } const v = imgWidths![p]; return typeof v === 'number' ? { w: v, c: null } : v; };
 // dominant colour of a photo, used as its background until it loads (slow connections see colour, not a white hole)
+// intrinsic size of a local photo, for width/height attributes (no layout shift while it loads)
+export const imgSize = (src?: string | null) => { if (!src) return undefined; const p = decodeURI(src.replace('{{BASE}}', '').replace(BASE, '')); if (/^https?:/.test(p)) return undefined; const i = imgInfo(p) as any; return i?.w && i?.h ? { w: i.w as number, h: i.h as number } : undefined; };
 export const phColor = (src?: string | null) => { if (!src) return undefined; const p = decodeURI(src.replace('{{BASE}}', '').replace(BASE, '')); const c = imgInfo(p)?.c; return c ? `background-color:${c}` : undefined; };
 export const srcset = (src?: string | null) => {
   if (!src) return undefined;

@@ -11,12 +11,21 @@ import { altPath } from '../lib/data';
 import { langOf, t, LANGS, stripLang } from '../lib/i18n';
 
 interface Props { title: string; canonical?: string; description?: string; current?: string; image?: string | null; origPath?: string; type?: string; noindex?: boolean; search?: boolean }
-const { title, canonical, description = 'The member organisation of Olympians - for Olympians. Bringing Olympic values to life.', current = Astro.url.pathname.replace(BASE, ''), image, origPath, type = 'Page', noindex = false, search = true } = Astro.props;
+const { title, canonical, description: desc0, current = Astro.url.pathname.replace(BASE, ''), image, origPath, type = 'Page', noindex = false, search = true } = Astro.props;
 const lang = langOf(Astro.url.pathname); const tr = t(lang);
+// a page without a summary of its own (forms, lists): its title and the organisation's name in the page's language, never the English tagline
+const description = desc0 || (title === tr.org ? (lang === 'en' ? 'The member organisation of Olympians - for Olympians. Bringing Olympic values to life.' : tr.org) : `${title} – ${tr.org}`);
 // long titles drop the organisation name so search results show the title itself
 const fullTitle = title === 'World Olympians Association' || title === tr.org || title.length + tr.org.length > 67 ? title : `${title} | ${tr.org}`;
+// the review build on github.io stays out of search results (it would compete with olympians.org); on the production domain this is off by itself
+const reviewBuild = (Astro.site?.hostname || '').endsWith('github.io') && import.meta.env.PUBLIC_INDEXABLE !== '1';
 const canonicalHref = new URL(canonical ? url(canonical) : Astro.url.pathname, Astro.site).href;
-const alternates = LANGS.map(l => ({ l, href: new URL(url(altPath(current, lang, l)), Astro.site).href }));
+// hreflang lists only real translations: a version counts when it points back to this page
+// (an untranslated article's fallback to a news list, or page 2 of a list, is not a translation and is left out)
+// a page whose canonical is another address (a best practice that is also in News) carries no hreflang: Google wants hreflang between canonical pages only
+const alternates = canonical ? [] : LANGS.map(l => ({ l, p: altPath(current, lang, l) }))
+  .filter(a => a.l === lang || altPath(a.p, a.l, lang) === current)
+  .map(a => ({ l: a.l, href: new URL(url(a.p), Astro.site).href }));
 const ogImage = image ? new URL(image, Astro.site).href : new URL(url('/images/og-image-logo.jpg'), Astro.site).href;
 const original = ORIGIN + (origPath ?? stripLang(current));
 ---
@@ -41,13 +50,14 @@ const original = ORIGIN + (origPath ?? stripLang(current));
   <link rel="canonical" href={canonicalHref} />
   <meta name="theme-color" content="#ffffff" />
   {noindex && <meta name="robots" content="noindex" />}
+  {reviewBuild && !noindex && <meta name="robots" content="noindex, nofollow" data-review-build />}
   {alternates.length > 1 && alternates.map(a => <link rel="alternate" hreflang={a.l} href={a.href} />)}
-  {alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+  {alternates.length > 1 && alternates[0].l === 'en' && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
   <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32x32.png')} />
   <link rel="icon" type="image/png" sizes="16x16" href={url('/favicon-16x16.png')} />
   <link rel="apple-touch-icon" sizes="180x180" href={url('/apple-touch-icon.png')} />
 </head>
-<body data-base={BASE} data-original={original} data-no-results={tr.noResults} data-form-sent={tr.formSent}>
+<body data-base={BASE} data-original={original} data-no-results={tr.noResults} data-form-sent={tr.formSent} data-form-failed={tr.formFailed} data-form-original={tr.formOriginal} data-form-group={tr.formGroup}>
   <IconSprite />
   <a class="skip" href="#main">{tr.skip}</a>
   <Header current={current} />
@@ -202,29 +212,52 @@ const original = ORIGIN + (origPath ?? stripLang(current));
       btn.replaceWith(f);
     });
 
-    // Forms: with the CMS connected (PUBLIC_CMS_URL) the answers go to 92 · Form submissions in WOA Admin;
-    // without it, or if sending fails, the visitor continues on the organisation's own form.
+    // Forms: with the CMS connected (PUBLIC_CMS_URL) the answers go to 92 · Form submissions in WOA Admin.
+    // Without it, or if sending fails, the form and everything typed stay on the page with a message and a link to the
+    // organisation's own form (the visitor is never sent away with an empty form).
     const CMS = (import.meta.env.PUBLIC_CMS_URL || '').replace(/\/$/, '');
-    const toOriginal = () => { window.location.href = body.dataset.original || 'https://olympians.org/'; };
+    const failed = (form: HTMLFormElement, btn: HTMLButtonElement | null) => {
+      if (btn) btn.disabled = false;
+      let box = form.querySelector<HTMLElement>('.form-error');
+      if (!box) {
+        box = document.createElement('div'); box.className = 'form-error'; box.setAttribute('role', 'alert'); box.tabIndex = -1;
+        box.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><p></p>';
+        const a = document.createElement('a'); a.href = body.dataset.original || 'https://olympians.org/'; a.target = '_blank'; a.rel = 'noopener'; a.className = 'link-arrow';
+        a.textContent = body.dataset.formOriginal || 'Open the form on olympians.org';
+        box.querySelector('p')!.textContent = body.dataset.formFailed || 'Your message could not be sent.';
+        box.appendChild(a);
+        (btn || form.lastElementChild)?.insertAdjacentElement(btn ? 'beforebegin' : 'afterend', box);
+      }
+      box.focus();
+    };
     document.querySelectorAll<HTMLFormElement>('main form').forEach((form, i) => {
       if (CMS) form.insertAdjacentHTML('beforeend', '<input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp-field">');
+      // "at least one" for checkbox groups: the first box carries the browser's message
+      const groupFirst = [...form.querySelectorAll<HTMLInputElement>('input[data-group-required]')];
+      const groupOk = (first: HTMLInputElement) => [...form.querySelectorAll<HTMLInputElement>(`input[type=checkbox][name="${CSS.escape(first.name)}"]`)].some(b => b.checked);
+      form.addEventListener('change', (e) => { const t = e.target as HTMLInputElement; if (t.type !== 'checkbox') return; groupFirst.filter(f => f.name === t.name).forEach(f => f.setCustomValidity('')); });
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!CMS) return toOriginal();
+        for (const first of groupFirst) { if (!groupOk(first)) { first.setCustomValidity(body.dataset.formGroup || 'Select at least one option.'); first.reportValidity(); return; } }
+        const btn = form.querySelector<HTMLButtonElement>('[type=submit], button:not([type])');
+        if (!CMS) return failed(form, btn);
         const path = location.pathname.slice(BASE.length) || '/';
         const lang = (path.match(/^\/(fr|es)\//) || [])[1] || 'en';
         const key = (path.replace(/^\/(fr|es)(?=\/)/, '').replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'home') + (i ? `-${i + 1}` : '');
         const fd = new FormData(form); fd.set('_lang', lang); fd.set('_page', path);
-        const btn = form.querySelector<HTMLButtonElement>('[type=submit], button:not([type])'); if (btn) btn.disabled = true;
+        fd.set('_required', [...new Set([...form.querySelectorAll<HTMLInputElement>('[required][name]')].map(el => el.name))].join(','));
+        // photos need a multipart body; text-only forms stay form-encoded
+        const hasFiles = [...form.querySelectorAll<HTMLInputElement>('input[type=file]')].some(f => f.files && f.files.length);
+        if (btn) btn.disabled = true;
         try {
-          const res = await fetch(`${CMS}/api/woa/forms/${key}`, { method: 'POST', body: new URLSearchParams(fd as any) });
+          const res = await fetch(`${CMS}/api/woa/forms/${key}`, { method: 'POST', body: hasFiles ? fd : new URLSearchParams(fd as any) });
           const j = await res.json();
           if (!res.ok || !j.ok) throw new Error(j.error || String(res.status));
           const done = document.createElement('div'); done.className = 'form-done'; done.setAttribute('role', 'status');
           done.innerHTML = '<svg class="icon"><use href="#i-check"/></svg><p></p>';
           done.querySelector('p')!.textContent = j.message || body.dataset.formSent || 'Thank you, your message has been sent.';
           form.replaceWith(done);
-        } catch { toOriginal(); }
+        } catch { failed(form, btn); }
       });
     });
 

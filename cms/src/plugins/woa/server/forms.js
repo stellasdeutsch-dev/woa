@@ -5,6 +5,10 @@ const FORM = 'api::form.form';
 const SUBMISSION = 'api::form-submission.form-submission';
 const SUBSCRIBER = 'api::subscriber.subscriber';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// photo uploads (best-practice submissions): JPEG or PNG, up to 5 MB each, at most 4
+const PHOTO_TYPES = ['image/jpeg', 'image/png'];
+const PHOTO_MAX = 5 * 1024 * 1024;
+const PHOTO_COUNT = 4;
 
 const hits = new Map();
 function limited(ip) {
@@ -30,6 +34,27 @@ const controllers = ({ strapi }, notify) => ({
     for (const [k, v] of Object.entries(body).slice(0, 60)) {
       if (k.startsWith('_')) continue;
       data[k.slice(0, 80)] = Array.isArray(v) ? v.map(x => String(x).slice(0, 2000)) : String(v).slice(0, 5000);
+    }
+    // the same check as in the browser: fields the form marks as required must not be empty, and an empty form is not stored
+    const filled = v => (Array.isArray(v) ? v.some(x => String(x).trim()) : String(v ?? '').trim() !== '');
+    const files = Object.entries(ctx.request.files || {}).flatMap(([k, f]) => (Array.isArray(f) ? f : [f]).map(x => [k, x])).filter(([, f]) => f && f.size > 0);
+    const required = String(body._required || '').split(',').map(x => x.trim()).filter(Boolean).slice(0, 60);
+    const missing = required.filter(k => !filled(data[k]) && !files.some(([fk]) => fk === k));
+    if (missing.length) { ctx.status = 400; ctx.body = { ok: false, error: 'Required fields missing', fields: missing }; return; }
+    if (!Object.values(data).some(filled) && !files.length) { ctx.status = 400; ctx.body = { ok: false, error: 'The form is empty' }; return; }
+    for (const [k, v] of Object.entries(data)) if (/mail/i.test(k) && filled(v) && !EMAIL.test(String(v).trim())) { ctx.status = 400; ctx.body = { ok: false, error: 'Check the email address', fields: [k] }; return; }
+    if (files.length > PHOTO_COUNT) { ctx.status = 400; ctx.body = { ok: false, error: `At most ${PHOTO_COUNT} photos` }; return; }
+    for (const [k, f] of files) {
+      if (!PHOTO_TYPES.includes(f.mimetype || f.type)) { ctx.status = 400; ctx.body = { ok: false, error: 'Photos must be JPEG or PNG', fields: [k] }; return; }
+      if (f.size > PHOTO_MAX) { ctx.status = 400; ctx.body = { ok: false, error: 'Each photo must be 5 MB or less', fields: [k] }; return; }
+    }
+    // photos go to the Media Library; the submission keeps their addresses under the field name
+    if (files.length) {
+      const up = strapi.plugin('upload').service('upload');
+      for (const [k, f] of files) {
+        const [saved] = await up.upload({ data: { fileInfo: { alternativeText: `${key} ${k}`, caption: key } }, files: f });
+        if (saved) data[k.slice(0, 80)] = saved.url;
+      }
     }
     const values = Object.entries(data);
     const email = (values.find(([k, v]) => /mail/i.test(k) && EMAIL.test(String(v))) || values.find(([, v]) => EMAIL.test(String(v))) || [])[1] || null;

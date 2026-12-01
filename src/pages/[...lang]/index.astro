@@ -26,7 +26,7 @@ const ACTIONS = [
   { href: '/best-practices/submissions/', icon: 'practice', label: SUBMIT, tone: 'light' },
 ];
 ---
-<Base title={tr.org} type="Page">
+<Base title={tr.org} type="Page" description={SX.ABOUT_LEAD.replace(/\s+/g, ' ').trim()}>
   <!-- 1. Opening: one sentence, full screen -->
   <section class="hero home-open">
     <div class="hero-bg"><img src={b('{{BASE}}/backgrounds/47.webp')} srcset={srcset('{{BASE}}/backgrounds/47.webp')} style={phColor('{{BASE}}/backgrounds/47.webp')} sizes="100vw" alt="" fetchpriority="high" /></div>

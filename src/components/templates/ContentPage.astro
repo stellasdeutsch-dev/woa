@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 import PageHero from '../PageHero.astro';
 import Tabs from '../Tabs.astro';
 import Docs from '../Docs.astro';
-import { prose, b, BASE } from '../../lib/site';
+import { prose, b, BASE, textOf } from '../../lib/site';
 import { guideVisual, bestPractices } from '../../lib/guide-visual';
 import { dataFor } from '../../lib/data';
 import { realFlag } from '../../lib/site';
@@ -49,6 +49,10 @@ if (guide && guide[1] === 'best-practices') {
   guideVisual($, guide[1], page.tabs.map(t => ({ href: b(t.href), label: t.label })));
   html = $.html();
 }
+// a French or Spanish page whose text is the English original (GDPR, WOF speakers…): the text is marked as English,
+// so screen readers use an English voice and words are hyphenated by English rules
+const enTwin = lang !== 'en' ? dataFor('en').pages.find(p => p.path === page.path.replace(/^\/(fr|es)(?=\/)/, '')) : undefined;
+const textLang = enTwin && textOf(b(enTwin.body)) === textOf(b(page.body)) ? 'en' : undefined;
 const current = BASE + page.path;
 const isDoc = (h: string) => /\.(pdf|docx?|xlsx?|pptx?|zip)(\?|$)/i.test(h) || /\/library\//.test(h);
 const downloads = page.downloads.filter(d => isDoc(d.href));
@@ -86,7 +90,7 @@ const ext = (h: string) => (h.match(/\.([a-z0-9]+)(\?|$)/i)?.[1] || '').toUpperC
           {docsTop.map(d => <li><a class="vb-doc" href={b(d.href)} target="_blank" rel="noopener"><span class="vb-ico"><svg class="icon"><use href="#i-doc" /></svg></span><span class="vb-doc-name">{d.label}<span class="vb-doc-type">{ext(d.href)}</span></span><svg class="icon"><use href="#i-download" /></svg></a></li>)}
         </ul>
       )}
-      <div class="prose" set:html={html} />
+      <div class="prose" lang={textLang} set:html={html} />
     </div>
     {hasAside && (
       <aside class="aside">

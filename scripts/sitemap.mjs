@@ -8,7 +8,8 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const out = [];
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
-  if (/http-equiv="refresh"|name="robots" content="noindex"/.test(html)) continue;
+  // page-level noindex (404, redirect stubs) is left out; the review-build flag on every page is not a reason to skip
+  if (/http-equiv="refresh"|name="robots" content="noindex"[^,]/.test(html)) continue;
   const own = SITE + BASE + '/' + path.relative('dist', path.dirname(f)).split(path.sep).filter(Boolean).map(encodeURIComponent).join('/') + (path.dirname(f) === 'dist' ? '' : '/');
   const can = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (can && decodeURI(can) !== decodeURI(own)) continue;

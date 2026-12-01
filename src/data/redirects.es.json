@@ -66,5 +66,17 @@
  {
   "from": "/es/olympians/oly-art/",
   "to": "/es/olympians/oly-arts/"
+ },
+ {
+  "from": "/es/news/517/ouverture-des-inscriptions-pour-les-masters-games-des-am-riques/",
+  "to": "/es/news/516/inscripci-n-abierta-para-los-juegos-panamericanos-masters/"
+ },
+ {
+  "from": "/es/actions/events/208/us-olympians-join-targetebola/",
+  "to": "/news/208/us-olympians-join-targetebola/"
+ },
+ {
+  "from": "/es/actions/events/307/woa-launches-noa-development-grants-for-2015/",
+  "to": "/news/307/woa-launches-noa-development-grants-for-2015/"
  }
 ]

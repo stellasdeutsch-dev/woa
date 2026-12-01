@@ -14,7 +14,8 @@ export function getStaticPaths() {
   for (const lang of LANGS) {
     const { pages, news, practices, redirects } = dataFor(lang);
     const start = out.length;
-    for (const p of pages) if (!SPECIAL.has(stripLang(p.path))) out.push({ params: { slug: strip(p.path) }, props: { kind: 'page', item: p, lang } });
+    // French and Spanish copies of the old /actions/events/ pages hold only scraps of the old menu: they redirect (redirects.*.json)
+    for (const p of pages) if (!SPECIAL.has(stripLang(p.path)) && !/^\/(fr|es)\/actions\/events\//.test(p.path)) out.push({ params: { slug: strip(p.path) }, props: { kind: 'page', item: p, lang } });
     news.forEach((n, i) => out.push({ params: { slug: strip(n.path) }, props: { kind: 'news', item: n, i, lang } }));
     practices.forEach((n, i) => out.push({ params: { slug: strip(n.path) }, props: { kind: 'bp', item: n, i, lang } }));
     const taken = new Set(out.slice(start).map(o => o.params.slug));
@@ -34,7 +35,9 @@ if (kind === 'bp') related = practices.filter(p => p.path !== item.path).slice(M
 const list = kind === 'news' ? news : practices;
 // every best practice is also published in News with the same title and date: News is the main address
 const twin = kind === 'bp' ? news.find(n => n.title.trim() === item.title.trim() && n.date === item.date)
-  : kind === 'page' ? news.find(n => n.title.trim() === item.title.trim() && n.path !== item.path) : undefined;
+  : kind === 'page' ? (news.find(n => n.title.trim() === item.title.trim() && n.path !== item.path)
+    // old /actions/events/<id>/ addresses carry the same story as /news/<id>/ (titles may differ between languages)
+    ?? ((m) => m && news.find(n => n.path.includes(`/news/${m[1]}/`)))(item.path.match(/\/actions\/events\/(\d+)\//))) : undefined;
 ---
 {kind === 'redirect' ? (
   <html lang={lang}><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${url(to)}`} /><link rel="canonical" href={url(to)} /><meta name="robots" content="noindex" /><title>World Olympians Association</title></head><body><a href={url(to)}>{url(to)}</a></body></html>
