@@ -23,7 +23,7 @@ try {
 export default {
   config: {
     // interface languages an editor can pick in Profile settings
-    locales: ['ru', 'fr', 'es'],
+    locales: ['fr', 'es'],
     auth: { logo: Logo },
     menu: { logo: Logo },
     head: { favicon: Logo },
@@ -38,16 +38,6 @@ export default {
         'HomePage.head.title': 'WOA Admin',
         'HomePage.header.subtitle': 'Content of the WOA website in English, French and Spanish',
         'woa.start': 'Quick start',
-      },
-      ru: {
-        'app.components.LeftMenu.navbrand.title': 'WOA Admin',
-        'app.components.LeftMenu.navbrand.workplace': 'Всемирная ассоциация олимпийцев',
-        'Auth.form.welcome.title': 'WOA Admin',
-        'Auth.form.welcome.subtitle': 'Вход в управление сайтом WOA',
-        'HomePage.head.title': 'WOA Admin',
-        'HomePage.header.subtitle': 'Сайт WOA на английском, французском и испанском',
-        'woa.start': 'Быстрый старт', 'woa.site': 'Контент сайта', 'woa.attention': 'Требует внимания', 'woa.review': 'Ждёт проверки', 'woa.notifications': 'Уведомления',
-        'woa.publishing': 'Публикация и копии', 'woa.visitors': 'Посетители', 'woa.translations': 'Переводы', 'woa.analytics': 'Аналитика', 'woa.open': 'Открыть',
       },
     },
     theme: {

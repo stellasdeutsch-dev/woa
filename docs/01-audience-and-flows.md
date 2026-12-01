@@ -1,62 +1,62 @@
-# World Olympians Association — анализ ЦА и пути пользователей
+# World Olympians Association — audience analysis and user flows
 
-Основа: сайт olympians.org (краул 14.11.2026, 904 страницы, 685 новостей, 91 Best Practice, 114 ассоциаций NOA) и сравнение с сайтами IOC, Athlete365, ANOC, EOC, USOPC, OLY Canada, Team GB, NZOC и Olympic Refuge Foundation ([benchmark](research/olympic-sites-benchmark.md)).
+Based on olympians.org (crawl of 14.11.2026, 904 pages, 685 news stories, 91 Best Practices, 114 NOA associations) and a comparison with the IOC, Athlete365, ANOC, EOC, USOPC, OLY Canada, Team GB, NZOC and Olympic Refuge Foundation sites ([benchmark](research/olympic-sites-benchmark.md)).
 
-## 1. Группы пользователей и их задачи
+## 1. User groups and their tasks
 
-| Группа | Главные задачи | Где это на новом сайте |
+| Group | Main tasks | Where it is on the new site |
 |---|---|---|
-| **Олимпиец** (основная аудитория) | получить OLY; завести адрес olympian.org; найти свою ассоциацию NOA; SkillsBuild; узнать про исследование здоровья; читать новости | кнопка «Register for OLY» в шапке на каждой странице; меню Olympians; блок Olympians на главной; NOA Directory |
-| **Сотрудник или волонтёр NOA** | NOA Guide и шаблоны; гранты (суммы, сроки, условия); прислать Best Practice; контакты WOA | меню NOAs; страница Grants с суммами, сроками и критериями; документы с иконкой в боковой колонке; форма Best Practice |
-| **Те, кто хочет создать NOA** | понять, что такое NOA, как вступить в WOA | NOA Guide → Overview («What is an NOA?», «How do I get involved?»), NOA start-up guide, Contact Us |
-| **СМИ** | новости, руководство, контакты | News с фильтром по годам; Leadership с биографиями; Contact Us |
-| **Партнёры и олимпийская семья** | цифры охвата, устав, стратегия, руководство | About: 100,000+ олимпийцев, 108 NOA, Strategic Plan, WOA Constitution; Leadership |
-| **Болельщики** | истории, OLY House | главная (главная новость), Olympians for Life, OLY House |
+| **Olympian** (main audience) | get OLY; set up an olympian.org address; find their NOA; SkillsBuild; learn about the health study; read news | "Register for OLY" button in the header on every page; Olympians menu; Olympians block on the home page; NOA Directory |
+| **NOA staff or volunteer** | NOA Guide and templates; grants (amounts, deadlines, conditions); submit a Best Practice; WOA contacts | NOAs menu; Grants page with amounts, deadlines and criteria; documents with an icon in the sidebar; Best Practice form |
+| **People who want to set up an NOA** | understand what an NOA is and how to join WOA | NOA Guide → Overview ("What is an NOA?", "How do I get involved?"), NOA start-up guide, Contact Us |
+| **Media** | news, leadership, contacts | News with a year filter; Leadership with biographies; Contact Us |
+| **Partners and the Olympic family** | reach figures, constitution, strategy, leadership | About: 100,000+ Olympians, 108 NOAs, Strategic Plan, WOA Constitution; Leadership |
+| **Fans** | stories, OLY House | home page (lead story), Olympians for Life, OLY House |
 
-## 2. Что было не так на старом сайте
+## 2. What was wrong with the old site
 
-- NOA Directory в браузере выглядел пустым: карта без данных, список подгружался скриптом.
-- Главная — только плитки новостей; о том, кто такие WOA и что даёт OLY, на главной ни слова.
-- Дата есть только у первой новости, у остальных нет.
-- Нет поиска по 900 страницам.
-- Меню капсом, выпадающие подменю без иконок; на мобильных отдельное меню-гамбургер с теми же пунктами.
-- Grants: суммы, сроки и критерии — сплошной текст и таблица.
-- Health: ключевые цифры исследования спрятаны в списке.
-- Leadership: биографии переключались скриптом, без фото в списке.
+- The NOA Directory looked empty in the browser: a map with no data, and the list was loaded by a script.
+- The home page was only news tiles; not a word on who WOA are or what OLY gives.
+- Only the first news story had a date; the rest had none.
+- No search across 900 pages.
+- Menu in capitals, drop-down submenus without icons; on mobile a separate hamburger menu with the same items.
+- Grants: amounts, deadlines and criteria were plain text and a table.
+- Health: the key figures of the study were hidden in a list.
+- Leadership: biographies were switched by a script, with no photos in the list.
 
-## 3. Пути пользователей (сверены с навигацией нового сайта)
+## 3. User flows (checked against the new site's navigation)
 
-**Олимпиец получает OLY.** Любая страница → кнопка «Register for OLY» в шапке → страница OLY: две карточки «что даёт OLY», фото, обращение президента, видео → форма «Register for OLY» с кодексом поведения в раскрывающемся блоке → отправка на форму olympians.org.
+**An Olympian gets OLY.** Any page → "Register for OLY" button in the header → OLY page: two cards on "what OLY gives", photo, the President's message, video → "Register for OLY" form with the code of conduct in an expandable block → submission to the olympians.org form.
 
-**Олимпиец заводит адрес olympian.org.** Главная → блок Olympians → «Olympian.org Email» → описание, справка в боковой колонке (Signup, Login, инструкции для Android/iOS/Windows, FAQ) → форма регистрации.
+**An Olympian sets up an olympian.org address.** Home page → Olympians block → "Olympian.org Email" → description, help in the sidebar (Signup, Login, instructions for Android/iOS/Windows, FAQ) → sign-up form.
 
-**Олимпиец ищет свою ассоциацию.** Меню NOAs → NOA Directory → поиск по стране или названию / буква / карта → карточка: флаг, название, число олимпийцев с OLY → «Contact Details»: адрес, почта, сайт, телефон, президент.
+**An Olympian looks for their association.** NOAs menu → NOA Directory → search by country or name / letter / map → card: flag, name, number of Olympians with OLY → "Contact Details": address, email, website, phone, president.
 
-**NOA подаёт на грант.** Меню NOAs → Grants → суммы ($1,000USD / до $5,000USD) → три вида грантов → Important Dates шагами → Eligibility и критерии → «Ideas can be suggested by any Olympian but your application must be submitted through your NOA» → NOA Directory.
+**An NOA applies for a grant.** NOAs menu → Grants → amounts ($1,000USD / up to $5,000USD) → three types of grant → Important Dates as steps → Eligibility and criteria → "Ideas can be suggested by any Olympian but your application must be submitted through your NOA" → NOA Directory.
 
-**NOA берёт шаблоны.** Меню NOAs → NOA Guide → вкладки (Member Engagement, Branding & Marketing, …) → документы с иконкой документа в боковой колонке → скачивание.
+**An NOA gets templates.** NOAs menu → NOA Guide → tabs (Member Engagement, Branding & Marketing, …) → documents with a document icon in the sidebar → download.
 
-**Будущая NOA.** NOA Directory → своей страны нет → NOA Guide → Overview → «How do I get involved?» → NOA start-up guide → Contact Us.
+**A future NOA.** NOA Directory → their country is not listed → NOA Guide → Overview → "How do I get involved?" → NOA start-up guide → Contact Us.
 
-**Журналист.** Главная → News → фильтр по году → статья → «поделиться» (X, Facebook, LinkedIn, ссылка) → Leadership → Contact Us.
+**A journalist.** Home page → News → year filter → article → "share" (X, Facebook, LinkedIn, link) → Leadership → Contact Us.
 
-**Болельщик.** Главная → главная новость → статья → три похожих новости → OLY House.
+**A fan.** Home page → lead story → article → three related stories → OLY House.
 
-## 4. Решения в редизайне
+## 4. Redesign decisions
 
-- Структура и названия разделов как на olympians.org (WOA, Olympians, NOAs, News, OLY House, Best Practices, SkillsBuild), в том же порядке. В подменю у каждого пункта своя иконка.
-- Тексты дословно. Своих слов нет, кроме служебных: Search, Menu, Close, Home, All, List, Map, No results, Skip to content.
-- Главная: главная новость → кто мы (цифры из About) → Olympians → NOAs → News → OLY House → Best Practices.
-- Важные цифры, суммы и сроки выделяются везде одинаково (класс `.fact`).
-- Поиск по всему сайту (Pagefind, индекс строится при сборке, ничего не уходит во внешние сервисы). Открывается иконкой в шапке или клавишей «/».
-- Видео YouTube грузятся только по клику, с youtube-nocookie.com; превью лежат на самом сайте.
-- Формы на этой копии не собирают данные: кнопка отправки ведёт на ту же форму на olympians.org.
+- Section structure and names as on olympians.org (WOA, Olympians, NOAs, News, OLY House, Best Practices, SkillsBuild), in the same order. Each submenu item has its own icon.
+- Texts are verbatim. No words of our own except service ones: Search, Menu, Close, Home, All, List, Map, No results, Skip to content.
+- Home page: lead story → who we are (figures from About) → Olympians → NOAs → News → OLY House → Best Practices.
+- Key figures, amounts and deadlines are highlighted the same way everywhere (class `.fact`).
+- Site-wide search (Pagefind; the index is built at build time, nothing goes to external services). Opens with the icon in the header or the "/" key.
+- YouTube videos load only on click, from youtube-nocookie.com; thumbnails are hosted on the site itself.
+- Forms on this copy do not collect data: the submit button leads to the same form on olympians.org.
 
-## 5. Что стоит добавить, когда WOA даст текст (своими словами не писали)
+## 5. What to add once WOA provides the text (we did not write it ourselves)
 
-- Блок «Кто может получить OLY» (eligibility) и «что будет после отправки» на странице OLY. Такой блок есть у USOPC.
-- Отдельная страница для каждой NOA (`/noas/kenya/`), как у EOC.
-- Статус грантов («открыт / закрыт до …») баннером, как у OLY Canada.
-- Теги тем у новостей (Health, Grants, OLY, Events).
-- Страница для СМИ: факты, руководство, контакт пресс-службы.
-- Французская и испанская версии: на olympians.org они есть. Здесь пока только английская.
+- A "Who can get OLY" (eligibility) block and "what happens after you submit" on the OLY page. USOPC has such a block.
+- A separate page for each NOA (`/noas/kenya/`), as EOC has.
+- Grant status ("open / closed until …") as a banner, as OLY Canada has.
+- Topic tags on news (Health, Grants, OLY, Events).
+- A media page: facts, leadership, press office contact.
+- French and Spanish versions: olympians.org has them. Here there is only English for now.

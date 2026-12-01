@@ -1,27 +1,27 @@
-# Figma: журнал узлов
+# Figma: node log
 
-Файл: https://www.figma.com/design/kx3ZwhUEKX24AXTrU0qMH1 (команда shyngysnar's team)
+File: https://www.figma.com/design/kx3ZwhUEKX24AXTrU0qMH1 (team shyngysnar's team)
 
-## Страницы
-| Страница | id |
+## Pages
+| Page | id |
 |---|---|
 | Screens | 0:1 |
-| Визуал для текстовых страниц | 17:2 |
+| Visuals for text pages | 17:2 |
 | User Flow | 3:2 |
 | Wireframes | 3:3 |
 | Design System | 3:4 |
-| Сайт как есть | 3:5 |
-| Архив | 3:6 |
-| Кейсы: 25 сайтов | 46:2 |
+| Current site | 3:5 |
+| Archive | 3:6 |
+| Case studies: 25 sites | 46:2 |
 | Research: what to improve | 101:2 |
 
-## Screens: секции и кадры (1440 / 834 / 390)
-| Страница сайта | секция | 1440 | 834 | 390 |
+## Screens: sections and frames (1440 / 834 / 390)
+| Site page | section | 1440 | 834 | 390 |
 |---|---|---|---|---|
 | Home | 4:819 | 83:698 | 83:353 | 83:2 |
-| WOA (раздел) | 38:26076 | 83:1064 | 83:1433 | 83:1790 |
-| Olympians (раздел) | 38:26077 | 83:2153 | 83:2398 | 83:2621 |
-| NOAs (раздел) | 38:26078 | 87:1108 | 87:2 | 87:650 |
+| WOA (section) | 38:26076 | 83:1064 | 83:1433 | 83:1790 |
+| Olympians (section) | 38:26077 | 83:2153 | 83:2398 | 83:2621 |
+| NOAs (section) | 38:26078 | 87:1108 | 87:2 | 87:650 |
 | About | 4:820 | 48:334 | 48:1539 | 48:1272 |
 | History | 4:821 | 90:254 | 90:2 | 90:503 |
 | Olympism | 4:822 | 83:4379 | 83:4836 | 83:5279 |
@@ -52,163 +52,169 @@
 | Home ES / NOAs ES | 44:14911 | 83:9252 · 87:3639 | 83:8496 · 87:4348 | 83:8867 · 87:5014 |
 | Page not found | 14:1622 | 38:21069 | 38:21233 | 38:21158 |
 
-Прототип: 1785 переходов по клику (меню, подвал, крошки, кнопки), старт: Home 1440 / 834 / 390. Кадры обновлены 14.11.2026 вечером под новую структуру: меню из четырёх разделов, главная-история, страницы разделов WOA / Olympians / NOAs.
+Prototype: 1785 click links (menu, footer, breadcrumbs, buttons), start: Home 1440 / 834 / 390. Frames updated on the evening of 14.11.2026 for the new structure: a four-section menu, the home page as a story, section pages WOA / Olympians / NOAs.
 
-Старые версии кадров лежат в «Архив»: секции «Screens v1», «Screens v2» (29:2834), «Screens v3» (33:23888) и «Screens v4» (39:2768) «Screens v5» (44:14895) и «Screens v6» (48:14287), все от 14.11.2026. «Screens v7» (56:140) от 20.11.2026: прежний Olympian.org Email. «Screens v8» (59:1909) от 20.11.2026: прежние Home, WOA, Olympians, NOAs.
+Older frame versions are in "Archive": sections "Screens v1", "Screens v2" (29:2834), "Screens v3" (33:23888) and "Screens v4" (39:2768) "Screens v5" (44:14895) and "Screens v6" (48:14287), all from 14.11.2026. "Screens v7" (56:140) from 20.11.2026: the previous Olympian.org Email. "Screens v8" (59:1909) from 20.11.2026: the previous Home, WOA, Olympians, NOAs.
 
-## Как обновлять
+## How to update
 1. `npm run build && npx astro preview`
-2. `node scripts/figma/export.mjs http://localhost:4321/woa <out> "Home=/" ...` — SVG на каждую ширину.
-3. `upload_assets` → POST SVG → `scripts/figma/fix-text.js` с id новых кадров → `scripts/figma/swap-screens.js` (ставит кадр на место старого, переносит переходы прототипа по совпадению текста, старый кадр уходит в «Архив»).
-Кадры собраны из SVG: у слоёв привязки SCALE, менять размер кадра только через `resizeWithoutConstraints`.
+2. `node scripts/figma/export.mjs http://localhost:4321/woa <out> "Home=/" ...` — one SVG per width.
+3. `upload_assets` → POST SVG → `scripts/figma/fix-text.js` with the new frame ids → `scripts/figma/swap-screens.js` (puts the frame in place of the old one, moves prototype links by matching text, the old frame goes to "Archive").
+Frames are built from SVG: layers have SCALE constraints, so resize a frame only with `resizeWithoutConstraints`.
 
 ## User Flow (3:2)
-- Audiences — секция 11:2
-- User flows — секция 11:148
+- Audiences — section 11:2
+- User flows — section 11:148
 
 ## Wireframes (3:3)
-Серые копии всех кадров Screens в той же раскладке (секции с теми же названиями). Фото заменены серыми плашками «Image placeholder».
+Grey copies of all Screens frames in the same layout (sections with the same names). Photos replaced with grey "Image placeholder" boxes.
 
 ## Design System (3:4)
-- Коллекция переменных «WOA tokens» (VariableCollectionId:7:2): c-black, c-ink, c-gold, c-white, c-grey-50…700, c-error, c-overlay, sp-1…sp-10, gutter, container, header-h, radius, radius-lg — имена и значения как в `src/styles/global.css`.
-- Текстовые стили: Display, H1–H4, Lead, Body, Body / Bold, Small, Small / SemiBold, Caption, Stat number, Nav, Button (Montserrat, размеры замерены при 1440).
-- Эффект «Card hover».
-- Секции: Colors 8:2, Typography 8:56, Icons 8:100 (52 компонента «Icon / …»), Components 9:2.
-- Компоненты: Button 9:57 (Primary/Outline/Gold × Default/Hover), Pill / Tab 9:64, Search field 9:65, Form field 9:79, Document row 9:94, Topic card 9:111, News card 9:132, Table row 9:150 (Desktop/Phone), Stat 9:151.
+- Variable collection "WOA tokens" (VariableCollectionId:7:2): c-black, c-ink, c-gold, c-white, c-grey-50…700, c-error, c-overlay, sp-1…sp-10, gutter, container, header-h, radius, radius-lg — names and values as in `src/styles/global.css`.
+- Text styles: Display, H1–H4, Lead, Body, Body / Bold, Small, Small / SemiBold, Caption, Stat number, Nav, Button (Montserrat, sizes measured at 1440).
+- Effect "Card hover".
+- Sections: Colors 8:2, Typography 8:56, Icons 8:100 (52 "Icon / …" components), Components 9:2.
+- Components: Button 9:57 (Primary/Outline/Gold × Default/Hover), Pill / Tab 9:64, Search field 9:65, Form field 9:79, Document row 9:94, Topic card 9:111, News card 9:132, Table row 9:150 (Desktop/Phone), Stat 9:151.
 
-## Сайт как есть (3:5)
-Копия olympians.org (7 страниц × 3 ширины): Home 12:5030, About 12:5031, OLY 12:5032, NOA Directory 12:5033, Grants 12:5034, News 12:5035, News article 12:5036. Шрифт Verlag заменён на Jost (Verlag не входит в Figma); цветные тонировки плиток главной не перенесены.
+## Current site (3:5)
+Copy of olympians.org (7 pages × 3 widths): Home 12:5030, About 12:5031, OLY 12:5032, NOA Directory 12:5033, Grants 12:5034, News 12:5035, News article 12:5036. The Verlag font is replaced with Jost (Verlag is not available in Figma); the colour tints of the home page tiles are not carried over.
 
-## Архив (3:6)
-«Screens v1 — 14.11.2026» и «Сайт как есть v1 — 14.11.2026» — первые версии, заменённые исправленными.
+## Archive (3:6)
+"Screens v1 — 14.11.2026" and "Current site v1 — 14.11.2026" — first versions, replaced by corrected ones.
 
-## Визуал для текстовых страниц (17:2), 14.11.2026
-Образцы с других сайтов и три текстовые страницы до и после. Тексты дословные, поменялась подача.
-| Секция | id | Было | Стало 1440 | Стало 390 |
+## Visuals for text pages (17:2), 14.11.2026
+Examples from other sites and three text pages before and after. The text is word for word; only the presentation changed.
+| Section | id | Before | After 1440 | After 390 |
 |---|---|---|---|---|
-| Примеры с других сайтов (IOC, Atlassian, GOV.UK, Apple, Stripe) | 20:2 | | | |
+| Examples from other sites (IOC, Atlassian, GOV.UK, Apple, Stripe) | 20:2 | | | |
 | Olympism | 20:20 | 33:17188 | 33:18167 | 33:17656 |
 | NOA Guide — Member Engagement | 20:26 | ? | ? | ? |
 | OLY House 2020 — A message from the President | 20:32 | ? | ? | ? |
 
-Код: `src/pages/woa/olympism/`, `src/pages/noas/noa-guide/member-engagement/`, `src/pages/oly-house/a-message-from-president-joel-bouzou/2020/`, блоки `.vb-*` в `src/styles/global.css`.
+Code: `src/pages/woa/olympism/`, `src/pages/noas/noa-guide/member-engagement/`, `src/pages/oly-house/a-message-from-president-joel-bouzou/2020/`, `.vb-*` blocks in `src/styles/global.css`.
 
-## Иконки: стиль сайта
-Смысловые иконки: линия 1.75 плюс золотой круг (r 7.5, центр 15/15, #b6a67f, 55%) под рисунком. Служебные (стрелки, закрыть, меню, поиск, контакты, соцсети, цитата) без круга. Design System → Icons (8:100): у 29 старых добавлен слой Accent, добавлено 25 новых (quote, tip, design, channel, message, frequency, social, newsletter, website, target, heart, chat, gift, pen, clock, bell, equal, leaf, humanism, alliance, columns, torch, snow, letter, email).
-
-
-## 14.11.2026, вечер: флаги, иконки, ползунок, языки
-- Золотые круги за иконками убраны: Screens (618 слоёв), Design System (53 компонента, копии обновились), «Визуал для текстовых страниц» (101).
-- NOAs и NOA Directory заменены кадрами с настоящими флагами и номерами глав на иконках; старые в «Архив» → «Screens v5».
-- Секции «Français» (44:14896) и «Español» (44:14911): главная и NOAs на трёх ширинах.
-- Design System → Components: набор «Scroll bar» (45:77) — Rest / Moving / Hover.
-
-## Кейсы: 25 сайтов (46:2), 14.11.2026
-Отчёт 46:3: сводка «12 приёмов» (что уже есть на сайте, что предлагаю) и 25 карточек: два скриншота (первый экран и секция ниже, 1440), три приёма, вывод «Для WOA». Группы: олимпийское движение (AOC, IPC, World Athletics, Team USA, Team GB, LA28, World Rugby, World Aquatics, Athlete365), сети участников (Rotary, Nobel Prize, UNICEF, MSF, UNESCO, Rhodes Trust), подача историй (Apple, Nike, Patagonia, Red Bull, charity: water), чистота интерфейса (Stripe, Linear, GOV.UK, Airbnb.org, WWF). olympics.com и ifrc.org не пустили автоматический браузер, заменены. Баннеры cookie убраны из страницы перед снимком, ничего не принималось.
-
-## 14.11.2026, вечер: приёмы из обзора сайтов (без нового текста)
-Заменены 27 кадров (Home, WOA, Olympians, NOAs, About; Home и NOAs на FR/ES): полоса последних новостей на первом экране главной, плитки действий, ключевые даты грантов на NOAs, карточки выгод на Olympians, обложки PDF у документов, двухцветная фраза на WOA. Старые — «Архив» → «Screens v6».
-
-## 14.11.2026, ночь: смахивание окон
-Только поведение на касание, статичные кадры не меняются: меню, поиск и карточки Leadership закрываются смахиванием (меню вправо, окна вниз), затемнение бледнеет вместе с движением. Окна теперь появляются со сдвигом по той же оси (меню справа, окна снизу), конечный вид прежний.
-
-## 15.11.2026: доперевод FR и ES
-- Home FR и Home ES (1440, 834, 390): в блоке OLY House английские строки заменены текстом оригинала на языке кадра («Bienvenue à OLY House Milano Cortina 2026» / «la destination pour tous les Olympiens et de leurs invités pendant les Jeux»; «Bienvenido a la OLY House Milano Cortina 2026» / «el lugar para todos los Atletas Olímpicos y sus invitados durante los Juegos»). На 1440 и 834 заголовок в одну строку и по центру, на 390 в две строки, как на сайте.
-- Кадров каталога NOA на FR/ES в файле нет; названия стран там меняются только на сайте.
-
-## 15.11.2026, ночь: CMS на Strapi
-- Кадры сайта не менялись: CMS меняет, откуда сайт берёт тексты, а не как он выглядит. Панель управления описана в `cms/README.md`.
-
-## 15.11.2026: расширенная аналитика в CMS
-- Кадры сайта не менялись: на сайте добавился только сбор данных, вид страниц прежний. Новые экраны аналитики находятся в панели CMS, описание в `docs/REPORT.md` и `cms/README.md`.
-
-## 20.11.2026: длинный текст за кнопкой «Read More»
-- Olympian.org Email (1440, 834, 390) заменён: в сером блоке помощи после первого абзаца кнопка «Read More», остальной текст открывается по клику. Прототипные переходы перенесены, 72 ссылки других кадров перенаправлены на новые кадры. Старые кадры в «Архив» → «Screens v7».
-- Другие кадры не менялись: правило срабатывает на страницах и новостях без своих кадров (Privacy Policy, страницы OLY House 2020, длинные новости). Работа только с английской версией.
-
-## 20.11.2026: новые разделы WOA Admin
-- Кадры сайта не менялись. Новое на сайте только состояние формы после отправки («Thank you, your message has been sent.» с галочкой вместо формы); оно появляется, когда сайт подключён к CMS. В Figma этого состояния нет.
-
-## 20.11.2026: проверка дизайна (web-design-reviewer)
-- Заменены 12 кадров: Home, WOA, Olympians, NOAs (1440, 834, 390). Затемнение фото под текстом в карточках главной и в первом экране разделов стало плотнее (ровное, без градиента), миниатюры в ленте новостей главной выровнены по верху. Переходы прототипа перенесены (483), ссылки других кадров перенаправлены (345), старт прототипа на новом Home. Старые кадры в «Архив» → «Screens v8».
-- Остальные правки без видимой разницы в статичных кадрах: реакция на наведение (логотип, заголовки подвала, почта в каталоге NOA, заглушки портретов), цвет даты в тёмных панелях, размер переключателей в формах.
-
-## 20.11.2026: названия стран под флагами
-- NOAs (1440, 834, 390) заменён: под каждым флагом название страны; на 390 видны первые 24 страны и кнопка «NOA Directory». Переходы перенесены (108), ссылки других кадров перенаправлены (110). Предыдущие кадры в «Архив» → «Screens v8».
-
-## 20.11.2026: аккуратные формы
-- Заменены 9 кадров: Contact Us, OLY, Olympian.org Email (1440, 834, 390). Поля формы в колонке 640 px (в карточке — на всю карточку), подписи маленькие над полями, имя и фамилия, почта и телефон в одном ряду, поля 44 px, галочки одной компактной группой, кнопка меньше; на 390 всё в одну колонку. Квадраты галочек дорисованы в Figma (экспорт их не рисует). Переходы перенесены (202), ссылки других кадров перенаправлены (330). Старые кадры в «Архив» → «Screens v9».
-
-## 20.11.2026: блок «About WOA» как история, 15 вариантов
-Новая страница «About WOA — истории (15 вариантов)» (64:2). В каждом варианте 4 кадра 1440×900 (шаги прокрутки), подписи шагов, описание и пример с Awwwards. Тексты и фото с сайта (About, Mission, Vision, Values, Goals).
-1. Фото на месте, текст листается — Atlas by Vaonis (65:2)
-2. Полноэкранные слайды со сменой фото — Stanza27 (65:46)
-3. Карточки наезжают друг на друга — Significant Other (66:2)
-4. Цифры растут при прокрутке — General Cherry (66:59)
-5. Миссия проявляется слово за словом — Plastic Human (66:88)
-6. Горизонтальная лента внутри вертикальной прокрутки — Estheet (66:116)
-7. Фото раскрывается из маленького окна — ORVAE (67:2)
-8. Линия с точкой, которая идёт вниз — 197 Historias Ilustradas (67:26)
-9. Разделы слева, содержание справа — Bridgement (67:111)
-10. 108 точек по всему миру — Route 66 Centennial (67:172)
-11. Одна ценность — один экран — SEGMENT SIX (68:2)
-12. Как кино: фото и субтитры — Openstate (68:28)
-13. Фото собираются в коллаж — Serein Wealth (68:52)
-14. Журнальный разворот, страницы листаются — Museum of Love (68:84)
-15. Прогулка по залам — Nági by Isaac (68:139)
-
-## 20.11.2026: истории при прокрутке убраны
-- Истории при прокрутке сняты с сайта по решению заказчика, сайт вернулся к прежнему виду. Кадры About возвращены (48:334, 48:1539, 48:1272), ссылки других кадров снова ведут на них (78). Вариант с историями лежит в «Архив» → «Screens v9». Раскадровки 15 вариантов остаются на своей странице.
-- Кружок OLY на полосе прокрутки стал меньше (34 px вместо 44). В статичных кадрах его нет.
-
-## 21.11.2026: новости на главной
-- Заменены 9 кадров: Home, Home FR, Home ES (1440, 834, 390). На главную вернулся блок новостей: большая свежая новость с фото, датой и началом текста, под ней три карточки и ссылка «More» на все новости. Полоса новостей в первом экране убрана, чтобы новости не повторялись.
-- Переходы прототипа перенесены (161), ссылки других кадров перенаправлены (68), старт прототипа на новом Home. Старые кадры в «Архив» → «Screens v9».
-
-## 21.11.2026: приёмы Bolashak
-- Заменены 27 кадров: Home, WOA, Olympians, NOAs, Olympism, Home FR, NOAs FR, Home ES, NOAs ES (1440, 834, 390). Разделы главной идут в одном ритме: одинаковые отступы, фон чередуется (белый, светло-серый, тёмный). У заголовков разделов один размер и один отступ под ними. Наведение на карточки (золотая рамка, тень) и окна в стиле macOS в статичных кадрах не видны.
-- Переходы прототипа перенесены (540). При переносе старых кадров в архив Figma удалила ссылки других кадров, которые вели на них. Ссылки меню, крошек и подвала на Home, WOA, Olympians, NOAs, Olympism (и «ANOs» / «NOAs» во французских и испанских кадрах) восстановлены по тексту для каждой ширины (464). Всего в прототипе 1813 переходов, ни один не ведёт в архив. Старт прототипа снова на новом Home 1440 / 834 / 390. Старые кадры в «Архив» → «Screens v10» (84:754).
-- Design System вернулся с вида Apple к Montserrat и прежним токенам: цвета серой шкалы, c-ink #262626, radius 4 / radius-lg 8, header-h 84; лишние radius-xl и c-gold-ink удалены, стили текста снова на Montserrat (заголовки Bold).
-
-## 21.11.2026: диаграммы и визуал
-- Заменены 18 кадров: NOAs (EN, FR, ES), OLY, Grants, Olympian.org Email (1440, 834, 390).
-- NOAs и OLY: тёмный блок «Number of Olympians registered for OLY» — всего 21 370 олимпийцев в 114 NOA (данные каталога NOA), десять крупнейших NOA полосами с флагами.
-- Grants: схема «Olympian → NOA → WOA» над предложением о подаче заявки через NOA. Наконечники стрелок дорисованы в Figma (экспорт рисует только линии).
-- Olympian.org Email: три карточки с иконками вместо первого абзаца, слова те же. Квадраты галочек в формах OLY и Email снова дорисованы в Figma.
-- Анимации сайта (перетекание фото между страницами, слова заголовков, цифры-табло, кнопки за курсором, рост полос) в статичных кадрах не видны.
-- Перенесено 326 переходов из старых кадров, перенаправлено 457 ссылок других кадров. Старые кадры в «Архив» → «Screens v11» (89:785).
-- `scripts/figma/swap-screens.js` исправлен: ссылки других кадров перенаправляются на новые кадры до переноса старых в архив (раньше Figma их удаляла), повторы в стартовых точках прототипа убираются.
-
-## 21.11.2026: визуал на History и WOF
-- Заменены 6 кадров: History и WOF (1440, 834, 390).
-- History: восемь цифр из самой хронологии (25 founding members 1995 … 10,000 Olympians 2019) карточками с годом, ось лет 1994–2020 с точкой на каждый год хронологии, значок по смыслу у каждого года. Точки на оси дорисованы в Figma (на сайте они рисуются CSS, экспорт их не видит).
-- WOF (Agenda): программа как расписание: переходы по дням, у каждого дня полоса часов с блоками событий (ключевые золотом), под ней список со временем и местом.
-- Перенесено 156 переходов, перенаправлено 84 ссылки других кадров. Старые кадры в «Архив» → «Screens v11».
+## Icons: site style
+Meaning icons: 1.75 stroke plus a gold circle (r 7.5, centre 15/15, #b6a67f, 55%) under the drawing. Utility icons (arrows, close, menu, search, contacts, social, quote) have no circle. Design System → Icons (8:100): an Accent layer added to 29 existing icons, 25 new ones added (quote, tip, design, channel, message, frequency, social, newsletter, website, target, heart, chat, gift, pen, clock, bell, equal, leaf, humanism, alliance, columns, torch, snow, letter, email).
 
 
-## 22.11.2026: визуал на разделах NOA Guide
-- NOA Guide (1440, 834, 390) заменён: шесть тем руководства карточками со значком и номером, карточка открывает раздел. Старые кадры в «Архив» → «Screens v12» (91:7663). Переходы перенесены (75), ссылки других кадров перенаправлены (75).
-- Новые секции после NOA Guide, по три ширины: Branding & Marketing (олимпийская символика плитками со значками, правила логотипа «можно / нельзя»), Project Delivery (три вида грантов карточками: сумма крупно, по монете на каждый грант), Leadership & Governance (цифры Executive Committee карточками), Finance Management (текущие расходы карточками, источники денег плитками), Stakeholder Engagement (три цели карточками, два списка про отношения с NOC как этапы со стрелкой). Секции ниже сдвинуты.
-- Переходы на 18 кадрах (496): вкладки и карточки тем ведут на кадры разделов, шапка, подвал и крошки как у NOA Guide. Member Engagement и Best Practices своих кадров в Screens не имеют, их вкладки без перехода.
-- Тексты дословные, цифры из текста самой страницы. Все 18 страниц сайта (EN, FR, ES) проверены на 390 и 834, горизонтальной прокрутки нет; в Figma только английская версия.
+## 14.11.2026, evening: flags, icons, scroll bar, languages
+- Gold circles behind icons removed: Screens (618 layers), Design System (53 components, instances updated), "Visuals for text pages" (101).
+- NOAs and NOA Directory replaced with frames that have real flags and chapter numbers on icons; the old ones are in "Archive" → "Screens v5".
+- Sections "Français" (44:14896) and "Español" (44:14911): home page and NOAs at three widths.
+- Design System → Components: "Scroll bar" set (45:77) — Rest / Moving / Hover.
 
-## 22.11.2026: визуал на NOA Guide → Best Practices
-- Новая секция «NOA Guide — Best Practices» (92:4399) после Stakeholder Engagement, три ширины. Оглавление из шести групп со значком и числом практик, заголовок группы со значком; каждая практика карточкой: фото или значок вида (Twitter, Facebook, рассылка, сайт, OLY, Olympic Day…), страна с флагом, текст, строки «Launch / Followers / Circulation» цифрами, документы плашками, ссылки со стрелкой. На 1440 три колонки вместо шести узких.
-- Переходы (134): шапка, подвал, крошки и вкладки как у NOA Guide; вкладка «Best Practices» на кадрах NOA Guide и ссылка «Best Practices» внизу Stakeholder Engagement ведут на новые кадры. Секции ниже сдвинуты.
-- Тексты дословные; сайт проверен на EN, FR, ES при 390, 834, 1440 без горизонтальной прокрутки. В Figma английская версия.
+## Case studies: 25 sites (46:2), 14.11.2026
+Report 46:3: a "12 techniques" summary (what the site already has, what I suggest) and 25 cards: two screenshots (first screen and a section below, 1440), three techniques, a "For WOA" takeaway. Groups: Olympic movement (AOC, IPC, World Athletics, Team USA, Team GB, LA28, World Rugby, World Aquatics, Athlete365), member networks (Rotary, Nobel Prize, UNICEF, MSF, UNESCO, Rhodes Trust), storytelling (Apple, Nike, Patagonia, Red Bull, charity: water), clean interface (Stripe, Linear, GOV.UK, Airbnb.org, WWF). olympics.com and ifrc.org blocked the automated browser and were replaced. Cookie banners were removed from the page before the screenshot; nothing was accepted.
 
-## 22.11.2026: визуал на /best-practices/
-- Best Practices (1440, 834, 390) заменён: под кнопкой «To submit a best practice» столбики по годам (число практик за год, клик открывает год; на странице года он чёрный), на карточках практик флаг и название страны, которую практика называет (по названиям из каталога NOA на языке страницы). Старые кадры в «Архив» → «Screens v12». Переходы перенесены (60), ссылки других кадров перенаправлены (109).
-- Сайт: то же на страницах годов и на FR/ES; флаги ещё на страницах 2–5 списка. Страны, названные только прилагательным («Mexican», «Portuguese»), флага не получают.
+## 14.11.2026, evening: techniques from the site review (no new text)
+27 frames replaced (Home, WOA, Olympians, NOAs, About; Home and NOAs in FR/ES): a latest-news strip on the home page first screen, action tiles, key grant dates on NOAs, benefit cards on Olympians, PDF covers on documents, a two-colour phrase on WOA. Old ones are in "Archive" → "Screens v6".
 
-## 23.11.2026: технический аудит
-- Кадры сайта не менялись: правки только в разметке и служебных файлах (canonical, sitemap.xml, описания страниц для поисковиков, подписи полей форм для экранных дикторов, редиректы для битых ссылок, уменьшенные копии фото практик). Вид страниц прежний.
+## 14.11.2026, night: swipe to close
+Touch behaviour only, static frames do not change: the menu, search and Leadership cards close with a swipe (menu to the right, windows down), the overlay fades along with the movement. Windows now appear with a shift along the same axis (menu from the right, windows from below); the final look is the same.
 
-## 01.12.2026: исследование «что улучшить» отдельной страницей
-- Новая страница «Research: what to improve» (101:2), отчёт 103:2, на английском. Блоки: шесть главных цифр, 55 пунктов по приоритетам (столбики P0–P3), таблица 16 дефектов сборки (103:77), таблица 21 улучшения без изменения вида (103:248), 18 карточек изменений дизайна (104:2) со снимками «Now on WOA» и примера с сайта-аналога, 14 вопросов к WOA (105:2), таблица «из готового или новая работа» (105:81), два блока о сильных сторонах и пределах исследования (105:135).
-- Снимки: 33 из 34 (страница Athlete365 автоматическому браузеру не открылась, её рамка убрана). На снимке BEAA виден баннер cookie.
-- Полный текст с 159 ссылками на источники: `reports/Что улучшить на сайте WOA.md` (на русском), заметки по восьми темам в `research_notes/`. Кадры сайта не менялись.
+## 15.11.2026: FR and ES translation completed
+- Home FR and Home ES (1440, 834, 390): in the OLY House block the English lines are replaced with the original text in the frame's language ("Bienvenue à OLY House Milano Cortina 2026" / "la destination pour tous les Olympiens et de leurs invités pendant les Jeux"; "Bienvenido a la OLY House Milano Cortina 2026" / "el lugar para todos los Atletas Olímpicos y sus invitados durante los Juegos"). At 1440 and 834 the heading is on one line and centred, at 390 on two lines, as on the site.
+- The file has no NOA directory frames in FR/ES; country names there change only on the site.
 
-## 01.12.2026: исправления P0 из исследования
-- Кадры сайта не менялись. Видимое только одно новое состояние формы: если отправить не удалось, под полями появляется строка с колокольчиком «Your message could not be sent…» и ссылка на форму olympians.org (тот же стиль, что у строки «Thank you, your message has been sent.»); введённое остаётся. В Figma этого состояния нет, как и состояния после отправки.
-- Остальное невидимо: проверка полей браузером и сервером, фото практик уходят в медиатеку CMS, noindex на github.io, размеры фото в статьях, взаимные hreflang, переадресации, язык непереведённого текста, описания страниц.
+## 15.11.2026, night: Strapi CMS
+- Site frames unchanged: the CMS changes where the site gets its text, not how it looks. The admin panel is described in `cms/README.md`.
+
+## 15.11.2026: extended analytics in the CMS
+- Site frames unchanged: the site only gained data collection, the pages look the same. The new analytics screens are in the CMS panel, described in `docs/REPORT.md` and `cms/README.md`.
+
+## 20.11.2026: long text behind a "Read More" button
+- Olympian.org Email (1440, 834, 390) replaced: in the grey help block, a "Read More" button after the first paragraph; the rest of the text opens on click. Prototype links moved, 72 links from other frames redirected to the new frames. Old frames are in "Archive" → "Screens v7".
+- Other frames unchanged: the rule applies on pages and news items without their own frames (Privacy Policy, OLY House 2020 pages, long news items). English version only.
+
+## 20.11.2026: new WOA Admin sections
+- Site frames unchanged. The only new thing on the site is the form state after sending ("Thank you, your message has been sent." with a tick in place of the form); it appears when the site is connected to the CMS. Figma does not have this state.
+
+## 20.11.2026: design review (web-design-reviewer)
+- 12 frames replaced: Home, WOA, Olympians, NOAs (1440, 834, 390). The photo overlay under text in home page cards and in the first screen of section pages is denser (flat, no gradient), thumbnails in the home page news feed are top-aligned. Prototype links moved (483), links from other frames redirected (345), prototype start on the new Home. Old frames are in "Archive" → "Screens v8".
+- Other fixes make no visible difference in static frames: hover states (logo, footer headings, email in the NOA directory, portrait placeholders), date colour in dark panels, size of toggles in forms.
+
+## 20.11.2026: country names under flags
+- NOAs (1440, 834, 390) replaced: a country name under each flag; at 390 the first 24 countries and a "NOA Directory" button are shown. Links moved (108), links from other frames redirected (110). Previous frames are in "Archive" → "Screens v8".
+
+## 20.11.2026: tidy forms
+- 9 frames replaced: Contact Us, OLY, Olympian.org Email (1440, 834, 390). Form fields in a 640 px column (in a card, full card width), small labels above fields, first and last name, email and phone in one row, 44 px fields, checkboxes in one compact group, a smaller button; at 390 everything is in one column. Checkbox squares drawn in Figma (the export does not draw them). Links moved (202), links from other frames redirected (330). Old frames are in "Archive" → "Screens v9".
+
+## 20.11.2026: "About WOA" block as a story, 15 variants
+New page "About WOA — scroll stories (15 variants)" (64:2). Each variant has 4 frames 1440×900 (scroll steps), step captions, a description and an Awwwards example. Text and photos from the site (About, Mission, Vision, Values, Goals).
+1. Photo stays in place, text scrolls — Atlas by Vaonis (65:2)
+2. Full-screen slides with changing photos — Stanza27 (65:46)
+3. Cards slide over each other — Significant Other (66:2)
+4. Numbers grow on scroll — General Cherry (66:59)
+5. The mission appears word by word — Plastic Human (66:88)
+6. Horizontal strip inside vertical scrolling — Estheet (66:116)
+7. Photo opens up from a small window — ORVAE (67:2)
+8. A line with a dot moving down — 197 Historias Ilustradas (67:26)
+9. Sections on the left, content on the right — Bridgement (67:111)
+10. 108 dots around the world — Route 66 Centennial (67:172)
+11. One value, one screen — SEGMENT SIX (68:2)
+12. Like a film: photos and subtitles — Openstate (68:28)
+13. Photos come together into a collage — Serein Wealth (68:52)
+14. Magazine spread, pages turn — Museum of Love (68:84)
+15. A walk through the halls — Nági by Isaac (68:139)
+
+## 20.11.2026: scroll stories removed
+- Scroll stories were taken off the site at the client's decision; the site is back to its previous look. About frames restored (48:334, 48:1539, 48:1272), links from other frames point to them again (78). The story version is in "Archive" → "Screens v9". The storyboards of the 15 variants stay on their own page.
+- The OLY circle on the scroll bar is smaller (34 px instead of 44). It is not in the static frames.
+
+## 21.11.2026: news on the home page
+- 9 frames replaced: Home, Home FR, Home ES (1440, 834, 390). The news block is back on the home page: a large latest story with photo, date and the start of the text, three cards below it and a "More" link to all news. The news strip on the first screen is removed so news does not repeat.
+- Prototype links moved (161), links from other frames redirected (68), prototype start on the new Home. Old frames are in "Archive" → "Screens v9".
+
+## 21.11.2026: Bolashak techniques
+- 27 frames replaced: Home, WOA, Olympians, NOAs, Olympism, Home FR, NOAs FR, Home ES, NOAs ES (1440, 834, 390). Home page sections follow one rhythm: equal spacing, alternating background (white, light grey, dark). Section headings have one size and one gap below them. Card hover (gold border, shadow) and macOS-style windows are not visible in static frames.
+- Prototype links moved (540). When the old frames were moved to the archive, Figma deleted links from other frames that pointed to them. Menu, breadcrumb and footer links to Home, WOA, Olympians, NOAs, Olympism (and "ANOs" / "NOAs" in the French and Spanish frames) restored by text for each width (464). The prototype has 1813 links in total, none of them leads to the archive. Prototype start is again on the new Home 1440 / 834 / 390. Old frames are in "Archive" → "Screens v10" (84:754).
+- Design System moved back from the Apple look to Montserrat and the previous tokens: grey scale colours, c-ink #262626, radius 4 / radius-lg 8, header-h 84; the extra radius-xl and c-gold-ink removed, text styles back on Montserrat (headings Bold).
+
+## 21.11.2026: charts and visuals
+- 18 frames replaced: NOAs (EN, FR, ES), OLY, Grants, Olympian.org Email (1440, 834, 390).
+- NOAs and OLY: a dark "Number of Olympians registered for OLY" block — 21 370 Olympians in total across 114 NOAs (NOA directory data), the ten largest NOAs as bars with flags.
+- Grants: an "Olympian → NOA → WOA" diagram above the sentence about applying through an NOA. Arrowheads drawn in Figma (the export draws only lines).
+- Olympian.org Email: three cards with icons in place of the first paragraph, same words. Checkbox squares in the OLY and Email forms drawn in Figma again.
+- Site animations (photos flowing between pages, heading words, counter numbers, buttons following the cursor, growing bars) are not visible in static frames.
+- 326 links moved from the old frames, 457 links from other frames redirected. Old frames are in "Archive" → "Screens v11" (89:785).
+- `scripts/figma/swap-screens.js` fixed: links from other frames are redirected to the new frames before the old ones move to the archive (Figma used to delete them), duplicate prototype starting points are removed.
+
+## 21.11.2026: visuals on History and WOF
+- 6 frames replaced: History and WOF (1440, 834, 390).
+- History: eight numbers from the timeline itself (25 founding members 1995 … 10,000 Olympians 2019) as cards with the year, a 1994–2020 year axis with a dot for each year of the timeline, a meaningful icon at each year. Axis dots drawn in Figma (on the site they are drawn with CSS, the export does not see them).
+- WOF (Agenda): the programme as a schedule: switching by day, each day has an hour strip with event blocks (key ones in gold), with a list of times and places below.
+- 156 links moved, 84 links from other frames redirected. Old frames are in "Archive" → "Screens v11".
+
+
+## 22.11.2026: visuals on NOA Guide sections
+- NOA Guide (1440, 834, 390) replaced: the six guide topics as cards with an icon and number, a card opens the section. Old frames are in "Archive" → "Screens v12" (91:7663). Links moved (75), links from other frames redirected (75).
+- New sections after NOA Guide, three widths each: Branding & Marketing (Olympic symbols as tiles with icons, "do / don't" logo rules), Project Delivery (three grant types as cards: amount in large type, one coin per grant), Leadership & Governance (Executive Committee numbers as cards), Finance Management (running costs as cards, funding sources as tiles), Stakeholder Engagement (three goals as cards, two lists on relations with the NOC as stages with an arrow). Sections below shifted down.
+- Links on 18 frames (496): tabs and topic cards lead to the section frames, header, footer and breadcrumbs as on NOA Guide. Member Engagement and Best Practices have no frames of their own in Screens, so their tabs have no link.
+- Text word for word, numbers from the page's own text. All 18 site pages (EN, FR, ES) checked at 390 and 834, no horizontal scrolling; Figma has the English version only.
+
+## 22.11.2026: visuals on NOA Guide → Best Practices
+- New section "NOA Guide — Best Practices" (92:4399) after Stakeholder Engagement, three widths. A table of contents of six groups with an icon and the number of practices, a group heading with an icon; each practice as a card: photo or a type icon (Twitter, Facebook, newsletter, website, OLY, Olympic Day…), country with flag, text, "Launch / Followers / Circulation" rows as numbers, documents as chips, links with an arrow. At 1440 three columns instead of six narrow ones.
+- Links (134): header, footer, breadcrumbs and tabs as on NOA Guide; the "Best Practices" tab on NOA Guide frames and the "Best Practices" link at the bottom of Stakeholder Engagement lead to the new frames. Sections below shifted down.
+- Text word for word; site checked in EN, FR, ES at 390, 834, 1440 with no horizontal scrolling. Figma has the English version.
+
+## 22.11.2026: visuals on /best-practices/
+- Best Practices (1440, 834, 390) replaced: under the "To submit a best practice" button, bars by year (number of practices per year, a click opens the year; on the year page it is black), practice cards show the flag and name of the country the practice names (using names from the NOA directory in the page's language). Old frames are in "Archive" → "Screens v12". Links moved (60), links from other frames redirected (109).
+- Site: the same on the year pages and in FR/ES; flags also on pages 2–5 of the list. Countries named only by an adjective ("Mexican", "Portuguese") get no flag.
+
+## 23.11.2026: technical audit
+- Site frames unchanged: changes only in markup and service files (canonical, sitemap.xml, page descriptions for search engines, form field labels for screen readers, redirects for broken links, smaller copies of practice photos). The pages look the same.
+
+## 01.12.2026: "what to improve" research as a separate page
+- New page "Research: what to improve" (101:2), report 103:2, in English. Blocks: six headline numbers, 55 items by priority (P0–P3 bars), a table of 16 build defects (103:77), a table of 21 improvements with no visual change (103:248), 18 design change cards (104:2) with "Now on WOA" screenshots and an example from a comparable site, 14 questions for WOA (105:2), an "off the shelf or new work" table (105:81), two blocks on strengths and the limits of the research (105:135).
+- Screenshots: 33 of 34 (the Athlete365 page did not open in the automated browser, its frame is removed). The BEAA screenshot shows a cookie banner.
+- Full text with 159 source links: the Russian-language report in `reports/` (titled "What to improve on the WOA site"), notes on eight topics in `research_notes/`. Site frames unchanged.
+
+## 01.12.2026: P0 fixes from the research
+- Site frames unchanged. The only visible change is one new form state: if sending fails, a line with a bell icon "Your message could not be sent…" and a link to the olympians.org form appear under the fields (same style as the "Thank you, your message has been sent." line); what was typed stays. Figma does not have this state, nor the state after sending.
+- Everything else is invisible: field validation by the browser and the server, practice photos go to the CMS Media Library, noindex on github.io, photo sizes in articles, reciprocal hreflang, redirects, language of untranslated text, page descriptions.
+
+## 01.12.2026: everything in English
+- Pages renamed: "Visuals for text pages", "Current site", "Archive", "Case studies: 25 sites", "About WOA — scroll stories (15 variants)".
+- All Russian texts and layer names in Figma are now in English: the 25-sites report (181 texts), the 15 scroll stories (105 texts, "Step 1–4" frames), the visuals examples (19 texts), section names ("— olympians.org as is", "Current site v1", "(draft …)") and the Design System typography section.
+- Left as on the original site: the Russian title of the NOA Guide PDF and "русский" in the language switcher; their layers are named "NOA Guide title in Russian (original)" and "Language — Russian (original)".
+- `scripts/figma/swap-screens.js` now looks for the "Archive" page.

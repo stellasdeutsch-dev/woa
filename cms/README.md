@@ -1,61 +1,61 @@
 # WOA Admin (Strapi 5)
 
-Панель управления сайтом WOA. Весь контент сайта (страницы, новости, Best Practices, каталог NOA, руководство, меню, тексты интерфейса) на трёх языках: EN, FR и ES. Сайт остаётся статичным на GitHub Pages: при сборке он забирает опубликованное из Strapi.
+The control panel for the WOA site. All site content (pages, news, Best Practices, the NOA directory, leadership, menu, interface texts) in three languages: EN, FR and ES. The site stays static on GitHub Pages: at build time it pulls published content from Strapi.
 
-## Что внутри
+## What is inside
 
-Разделы слева сгруппированы в папки (`src/content-structure/groups.json`), без номеров в названиях:
+The sections on the left are grouped into folders (`src/content-structure/groups.json`), with no numbers in the names:
 
-| Папка | Разделы |
+| Folder | Sections |
 |---|---|
-| Pages and news | Pages (70 страниц), News (685 EN, 658 FR, 656 ES; переводы связаны с английской новостью), Best Practices (91 / 84 / 84) |
-| Library | Documents (110 файлов; новый файл заменяет старый на всех страницах), Videos (55 видео YouTube), FAQ, Events, Grants |
-| People | NOAs (114 ассоциаций), Executive Committee, Honorary Members, Partners |
-| Menu and texts | Menu, Interface texts (у каждого текста колонка «Where it appears»), Redirects |
-| Forms and newsletter | Form submissions (заявки с сайта), Subscribers (подписчики по согласию), Forms (11 форм сайта) |
-| Lists | справочники для выпадающих списков: категории новостей, категории документов, страны, типы событий |
-| Change records | Audit log, Review log, Content versions (пишутся сами) |
-| Single types | Site settings: почта и соцсети |
-| Media Library | 782 файла в папках Backgrounds, News, Best Practices, Leadership, Documents |
+| Pages and news | Pages (70 pages), News (685 EN, 658 FR, 656 ES; translations are linked to the English story), Best Practices (91 / 84 / 84) |
+| Library | Documents (110 files; a new file replaces the old one on every page), Videos (55 YouTube videos), FAQ, Events, Grants |
+| People | NOAs (114 associations), Executive Committee, Honorary Members, Partners |
+| Menu and texts | Menu, Interface texts (each text has a "Where it appears" column), Redirects |
+| Forms and newsletter | Form submissions (entries from the site), Subscribers (opt-in subscribers), Forms (11 site forms) |
+| Lists | lookup lists for drop-downs: news categories, document categories, countries, event types |
+| Change records | Audit log, Review log, Content versions (written automatically) |
+| Single types | Site settings: email and social media |
+| Media Library | 782 files in the folders Backgrounds, News, Best Practices, Leadership, Documents |
 
-Content Manager открывается на Pages. Таблица «User» (аккаунты посетителей, на сайте их нет) из меню убрана, она осталась в Settings.
+Content Manager opens on Pages. The "User" table (visitor accounts, which the site does not have) is removed from the menu; it is still in Settings.
 
-Главная панель (виджеты WOA):
-- **Quick start**: шесть главных задач редактора в один клик (добавить новость, поменять текст страницы, меню, прочитать заявки, загрузить документ, поменять надпись) с подсказкой в одну строку; у заявок число новых.
-- **Site content**: сколько записей опубликовано на каждом языке.
-- **Needs attention**: страницы без картинки, записи без перевода, неопубликованные черновики, NOA без почты.
-- **Awaiting review**: записи со статусом проверки `needs_review` или `changes_requested`.
-- **Notifications**: импорт, резервные копии, пересборки сайта, запросы на проверку.
-- **Publishing and backups**: последние сборки сайта на GitHub, кнопки «Rebuild site» и «Back up now».
-- **Visitors**: посещения за 14 дней.
-- **Translations**: доля английских записей, у которых есть FR и ES.
+Home dashboard (WOA widgets):
+- **Quick start**: the editor's six main tasks in one click (add a news story, change page text, menu, read submissions, upload a document, change a label) with a one-line hint; submissions show the number of new ones.
+- **Site content**: how many entries are published in each language.
+- **Needs attention**: pages without a picture, entries without a translation, unpublished drafts, NOAs without an email.
+- **Awaiting review**: entries with review status `needs_review` or `changes_requested`.
+- **Notifications**: import, backups, site rebuilds, review requests.
+- **Publishing and backups**: latest site builds on GitHub, "Rebuild site" and "Back up now" buttons.
+- **Visitors**: visits over 14 days.
+- **Translations**: share of English entries that have FR and ES.
 
-Аналитика (пункт меню Analytics), семь вкладок:
-- **сверху всегда:** кто на сайте прямо сейчас (5 минут), просмотры по минутам, открытые страницы, лента действий; период (сегодня … 12 месяцев или свои даты) и фильтры. Клик по стране, источнику, языку, устройству, браузеру, системе, экрану, кампании или странице фильтрует все отчёты;
-- **Overview:** показатели со сравнением с прошлым периодом, график с прошлым периодом пунктиром, разделы, источники, страны;
-- **Pages:** таблица страниц с поиском, входы, выходы, отказы, прокрутка, ссылки «на сайте» и «редактировать»; переходы между страницами;
-- **Audience:** страны (по часовому поясу браузера), новые и вернувшиеся, тепловая карта по дням и часам, языки, устройства, экраны, браузеры, системы;
-- **Sources:** сайты-источники и кампании по UTM-меткам (`?utm_source=…&utm_medium=…&utm_campaign=…`);
-- **Engagement:** поиск по сайту и запросы без результатов, скачивания, внешние ссылки, видео;
-- **Site health:** адреса с ошибкой 404 и кнопка «Add redirect», скорость загрузки у реальных посетителей (LCP, INP, CLS);
-- **Settings:** сбор вкл./выкл., сводка за неделю в уведомлениях (понедельник 7:00, `DIGEST_CRON`), срок хранения, исключённые адреса.
+Analytics (the Analytics menu item), seven tabs:
+- **always on top:** who is on the site right now (5 minutes), views per minute, open pages, activity feed; period (today … 12 months or custom dates) and filters. A click on a country, source, language, device, browser, OS, screen, campaign or page filters all reports;
+- **Overview:** metrics compared with the previous period, a chart with the previous period as a dotted line, sections, sources, countries;
+- **Pages:** table of pages with search, entries, exits, bounces, scroll depth, "on site" and "edit" links; transitions between pages;
+- **Audience:** countries (by browser time zone), new and returning, heat map by day and hour, languages, devices, screens, browsers, OS;
+- **Sources:** referring sites and campaigns by UTM tags (`?utm_source=…&utm_medium=…&utm_campaign=…`);
+- **Engagement:** site search and queries with no results, downloads, external links, videos;
+- **Site health:** addresses with a 404 error and an "Add redirect" button, load speed for real visitors (LCP, INP, CLS);
+- **Settings:** collection on/off, weekly summary in notifications (Monday 7:00, `DIGEST_CRON`), retention period, excluded addresses.
 
-CSV выгружает все разделы с учётом фильтров.
+CSV exports every section with the filters applied.
 
-Без cookies и без IP-адресов. Страна определяется по часовому поясу браузера. Посетитель с включённым «Do Not Track» или «Global Privacy Control» не учитывается.
+No cookies and no IP addresses. The country is taken from the browser time zone. A visitor with "Do Not Track" or "Global Privacy Control" turned on is not counted.
 
-История правок: в карточке любой записи справа панель **History** со списком прежних версий (последние 30) и кнопкой **Restore**. Восстановленная версия становится черновиком; текущий текст перед этим тоже сохраняется, так что откат можно отменить.
+Edit history: in any entry's card, the **History** panel on the right lists earlier versions (the last 30) with a **Restore** button. The restored version becomes a draft; the current text is saved first, so a rollback can be undone.
 
-Формы: когда сайт подключён к CMS (`CMS_URL`), формы отправляют ответы в Form submissions, посетитель видит «Спасибо», а в уведомлениях появляется новая заявка. Без CMS форма, как раньше, ведёт на olympians.org. Защита от спама: скрытое поле и не больше 10 отправок за 10 минут с одного адреса. Письма о заявках пока не отправляются: для этого нужен почтовый сервис (SMTP).
+Forms: when the site is connected to the CMS (`CMS_URL`), forms send answers to Form submissions, the visitor sees "Thank you", and a new submission appears in notifications. Without the CMS, the form leads to olympians.org as before. Spam protection: a hidden field and no more than 10 submissions per 10 minutes from one address. Emails about submissions are not sent yet: that needs a mail service (SMTP).
 
-Кроме того:
-- «Open preview» в карточке записи показывает эту страницу на сайте;
-- публикация записи сама пересобирает сайт примерно через 2 минуты (нужен `GITHUB_TOKEN`);
-- каждую ночь сохраняется резервная копия базы (SQLite), хранятся последние 14.
+Also:
+- "Open preview" in an entry's card shows that page on the site;
+- publishing an entry rebuilds the site by itself in about 2 minutes (needs `GITHUB_TOKEN`);
+- a database backup (SQLite) is saved every night; the last 14 are kept.
 
-Код: `src/api/*` (типы контента), `src/plugins/woa` (сервер виджетов, аналитики, уведомлений, копий и пересборки), `src/admin` (логотип, цвета, виджеты, страница аналитики), `src/index.ts` (языки, права, порядок полей).
+Code: `src/api/*` (content types), `src/plugins/woa` (server for widgets, analytics, notifications, backups and rebuilds), `src/admin` (logo, colours, widgets, analytics page), `src/index.ts` (languages, permissions, field order).
 
-## Запуск у себя
+## Running locally
 
 ```bash
 cd cms
@@ -63,16 +63,16 @@ npm install
 npm run develop          # http://localhost:1337/admin
 ```
 
-При первом запуске создаётся администратор из `SEED_ADMIN_EMAIL` и `SEED_ADMIN_PASSWORD` в `cms/.env` (файл не попадает в git).
+On first start an administrator is created from `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `cms/.env` (the file is not in git).
 
-Загрузить контент сайта в пустую базу (Strapi должен быть остановлен):
+Load the site content into an empty database (Strapi must be stopped):
 
 ```bash
-npm run import            # добавить недостающее
-npm run import -- --reset # стереть контент сайта и загрузить заново
+npm run import            # add what is missing
+npm run import -- --reset # wipe site content and load it again
 ```
 
-Проверить, что CMS и файлы сайта совпадают, и выгрузить контент в сайт:
+Check that the CMS and the site files match, and export content to the site:
 
 ```bash
 cd ..
@@ -80,51 +80,51 @@ CMS_URL=http://localhost:1337 node scripts/cms-pull.mjs --check
 CMS_URL=http://localhost:1337 node scripts/cms-pull.mjs
 ```
 
-## Выложить в Strapi Cloud
+## Deploying to Strapi Cloud
 
-1. На cloud.strapi.io нажмите «Create project» и выберите репозиторий `stellasdeutsch-dev/woa`, ветку `main`.
-2. **Base directory: `cms`.** Тариф выбираете сами: бесплатного в Strapi Cloud нет, Starter самый дешёвый.
-3. В Variables проекта добавьте:
+1. On cloud.strapi.io click "Create project" and choose the repository `stellasdeutsch-dev/woa`, branch `main`.
+2. **Base directory: `cms`.** You choose the plan: Strapi Cloud has no free plan, Starter is the cheapest.
+3. In the project's Variables add:
    - `SITE_URL=https://stellasdeutsch-dev.github.io/woa/`
    - `GITHUB_REPO=stellasdeutsch-dev/woa`
    - `STRAPI_TELEMETRY_DISABLED=true`
-   - по желанию `GITHUB_TOKEN` (см. ниже).
-4. После первого деплоя откройте адрес проекта и создайте администратора.
-5. Перенесите контент и файлы из локальной базы. В облачной панели: Settings → Transfer Tokens → «Create new transfer token», тип Push. Затем у себя:
+   - optionally `GITHUB_TOKEN` (see below).
+4. After the first deploy, open the project address and create an administrator.
+5. Move content and files from the local database. In the cloud panel: Settings → Transfer Tokens → "Create new transfer token", type Push. Then locally:
 
 ```bash
 cd cms
-npx strapi transfer --to https://<проект>.strapiapp.com/admin --to-token <transfer token>
+npx strapi transfer --to https://<project>.strapiapp.com/admin --to-token <transfer token>
 ```
 
-6. Подключите сайт к CMS. В GitHub, в репозитории: Settings → Secrets and variables → Actions → Variables, добавьте `CMS_URL=https://<проект>.strapiapp.com`. Со следующей сборки сайт берёт контент из CMS и шлёт в неё посещения.
-7. Кнопка «Rebuild site» и автоматическая пересборка. Создайте на GitHub fine-grained token на репозиторий `woa` с правом Contents: Read and write и впишите его в `GITHUB_TOKEN` в Variables проекта Strapi.
+6. Connect the site to the CMS. On GitHub, in the repository: Settings → Secrets and variables → Actions → Variables, add `CMS_URL=https://<project>.strapiapp.com`. From the next build the site takes content from the CMS and sends visits to it.
+7. The "Rebuild site" button and automatic rebuilds. Create a fine-grained token on GitHub for the `woa` repository with Contents: Read and write permission and put it in `GITHUB_TOKEN` in the Strapi project's Variables.
 
-На своём сервере всё то же самое: `npm run build && npm run start`. Для PostgreSQL задайте `DATABASE_CLIENT=postgres` и `DATABASE_URL`. Резервные копии SQLite делает сама CMS; для PostgreSQL их делает хостинг.
+On your own server it is all the same: `npm run build && npm run start`. For PostgreSQL set `DATABASE_CLIENT=postgres` and `DATABASE_URL`. The CMS makes SQLite backups itself; for PostgreSQL the hosting does.
 
-## Как редактору
+## For editors
 
-У каждого поля понятное название и подсказка, что это и где видно на сайте. Сначала идёт содержание, затем настройки; технические поля внизу и подписаны «Advanced · …». Поля, которые заполняет система (ключ надписи, страницы, где стоит документ, ответы формы), видны, но не редактируются.
+Each field has a clear name and a hint on what it is and where it shows on the site. Content comes first, then settings; technical fields are at the bottom and labelled "Advanced · …". Fields the system fills in (label key, pages where a document is used, form answers) are visible but not editable.
 
-- **Новость:** достаточно заголовка, даты, картинки и текста. Адрес `/news/<номер>/<заголовок>/` и номер статьи подставляются при первом сохранении (для FR и ES с `/fr`, `/es`); пустая дата становится сегодняшней. То же у Best Practices: `/best-practices/<заголовок>/`. Заполненные поля не меняются.
-- **Заявки:** справа панель Answers с ответами списком и кнопкой «Reply by email»; после ответа Status = answered.
-- **Open preview** есть у страниц, новостей, Best Practices, NOA, руководства, меню, FAQ, событий, грантов, партнёров, форм, видео и документов (страница сайта, где они стоят), надписей и настроек (главная).
+- **News story:** a title, date, picture and text are enough. The address `/news/<number>/<title>/` and the article number are filled in on first save (with `/fr`, `/es` for FR and ES); an empty date becomes today. The same for Best Practices: `/best-practices/<title>/`. Fields that are already filled in are not changed.
+- **Submissions:** the Answers panel on the right lists the answers, with a "Reply by email" button; after a reply, Status = answered.
+- **Open preview** is available for pages, news, Best Practices, NOAs, leadership, menu, FAQ, events, grants, partners, forms, videos and documents (the site page where they appear), labels and settings (home page).
 
-- Языки переключаются справа вверху в карточке записи. Перевод создаётся там же: «Create locale» / пустая форма на нужном языке.
-- Текст хранится в HTML, как на исходном сайте. Новый текст можно писать в Markdown: при выгрузке он станет HTML.
-- Картинку меняют загрузкой в поле Picture или Hero image. Поле с путём («Original … file») трогать не нужно: оно используется, только если картинки нет.
-- Чтобы отправить запись на проверку, поставьте Review status = `needs_review`. Запись появится в виджете «Awaiting review» и в уведомлениях.
+- Languages are switched at the top right of an entry's card. A translation is created there too: "Create locale" / an empty form in the needed language.
+- Text is stored as HTML, as on the original site. New text can be written in Markdown: on export it becomes HTML.
+- A picture is changed by uploading to the Picture or Hero image field. The path field ("Original … file") does not need to be touched: it is used only when there is no picture.
+- To send an entry for review, set Review status = `needs_review`. The entry appears in the "Awaiting review" widget and in notifications.
 
-## Роли
+## Roles
 
-Пишутся при запуске один раз на версию (`ROLES_VERSION` в `src/index.ts`); правки в Settings → Roles сохраняются до следующей версии.
+Written at start-up once per version (`ROLES_VERSION` in `src/index.ts`); changes in Settings → Roles are kept until the next version.
 
-| Роль | Что может |
+| Role | What it can do |
 |---|---|
-| Super Admin | всё |
-| Editor | весь контент сайта: создавать, править, публиковать, удалять; Media Library; читать заявки и менять их статус; читать журналы изменений. Без Content-Type Builder, настроек и пункта Deploy |
-| Author | черновики основного контента и отправка на проверку; публиковать и удалять не может; меню, надписи и справочники только читает |
+| Super Admin | everything |
+| Editor | all site content: create, edit, publish, delete; Media Library; read submissions and change their status; read change logs. No Content-Type Builder, settings or Deploy item |
+| Author | drafts of main content and sending for review; cannot publish or delete; menu, labels and lookup lists are read-only |
 
-Для проверки ролей у себя можно задать в `cms/.env` `SEED_EDITOR_EMAIL` / `SEED_EDITOR_PASSWORD` и `SEED_AUTHOR_EMAIL` / `SEED_AUTHOR_PASSWORD`: такие аккаунты создаются при запуске, если их ещё нет.
+To test roles locally you can set `SEED_EDITOR_EMAIL` / `SEED_EDITOR_PASSWORD` and `SEED_AUTHOR_EMAIL` / `SEED_AUTHOR_PASSWORD` in `cms/.env`: these accounts are created at start-up if they do not exist yet.
 
-Поля `status` у заявок и подписчиков переименованы в `reply_status` и `subscription`: в Strapi 5 имя `status` зарезервировано, и панель его не показывала. Миграция `database/migrations/2026.12.01T00.00.00.rename-reserved-status.js` переносит значения. Сайт эти поля не читает.
+The `status` fields of submissions and subscribers are renamed to `reply_status` and `subscription`: in Strapi 5 the name `status` is reserved, and the panel did not show it. The migration `database/migrations/2026.12.01T00.00.00.rename-reserved-status.js` moves the values. The site does not read these fields.

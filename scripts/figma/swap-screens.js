@@ -2,7 +2,7 @@
 // Replace __PAIRS__ with [[oldFrameId, newFrameId], ...] and __ARCHIVE_SECTION__ with a section name.
 // For every pair: the new frame takes the old one's place, name and prototype links
 // (links are copied by matching text: same text in the new frame gets the same destination),
-// the old frame moves to the «Архив» page into the named section. Flow starting points follow.
+// the old frame moves to the "Archive" page into the named section. Flow starting points follow.
 const PAIRS = __PAIRS__;
 const ARCHIVE_SECTION = __ARCHIVE_SECTION__;
 const page = figma.root.children.find(p => p.id === '0:1');
@@ -69,7 +69,7 @@ for (const n of page.findAll(n => n.reactions && n.reactions.length)) {
 const seen = new Set();
 page.flowStartingPoints = page.flowStartingPoints.map(f => ({ nodeId: oldToNew.get(f.nodeId) || f.nodeId, name: f.name })).filter(f => !seen.has(f.nodeId) && seen.add(f.nodeId));
 // 5. archive old frames
-const arch = figma.root.children.find(p => p.name === 'Архив');
+const arch = figma.root.children.find(p => p.name === 'Archive');
 await figma.setCurrentPageAsync(arch);
 let sec = arch.children.find(s => s.type === 'SECTION' && s.name === ARCHIVE_SECTION);
 if (!sec) { sec = figma.createSection(); sec.name = ARCHIVE_SECTION; arch.appendChild(sec); let maxY = 0; for (const c of arch.children) if (c !== sec) maxY = Math.max(maxY, c.y + c.height); sec.x = 0; sec.y = maxY + 400; }
