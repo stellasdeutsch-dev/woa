@@ -9,7 +9,9 @@ const news = JSON.parse(fs.readFileSync(`src/data/news${SUF}.json`, 'utf8')).fil
 const bp = JSON.parse(fs.readFileSync(`src/data/practices${SUF}.json`, 'utf8')).filter((_, i) => i % 20 === 0).map(n => strip(n.path));
 const PFX = process.env.LANG_PREFIX || ''; // e.g. /fr — the same pages in another language
 const urls0 = ['/', '/woa/', '/olympians/', '/noas/', '/news/', '/news/page/2/', '/news/year/2016/', '/best-practices/', ...pages, ...news, ...bp];
-const urls = urls0.map(u => PFX + u);
+// redirect stubs (old addresses that now forward elsewhere) are not pages to check: the browser leaves them at once
+const isStub = (u) => { try { return /http-equiv="refresh"/.test(fs.readFileSync(`dist${u}index.html`, 'utf8')); } catch { return false; } };
+const urls = urls0.map(u => PFX + u).filter(u => !isStub(u));
 const browser = await chromium.launch({ args: ['--mute-audio'] });
 const problems = [];
 for (const w of (process.env.WIDTHS || "390,1440").split(",").map(Number)) {
