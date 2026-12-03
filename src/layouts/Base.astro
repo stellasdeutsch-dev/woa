@@ -3,9 +3,11 @@ import '@fontsource-variable/montserrat/wght.css';
 import '@fontsource-variable/montserrat/wght-italic.css';
 import fontLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/search.css';
 import IconSprite from '../components/IconSprite.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import SearchDialog from '../components/SearchDialog.astro';
 import { url, BASE, ORIGIN } from '../lib/site';
 import { altPath } from '../lib/data';
 import { langOf, t, LANGS, stripLang } from '../lib/i18n';
@@ -61,23 +63,13 @@ const original = ORIGIN + (origPath ?? stripLang(current));
   <IconSprite />
   <a class="skip" href="#main">{tr.skip}</a>
   <Header current={current} />
-  <main id="main" data-pagefind-body={search ? '' : undefined} data-pagefind-meta={search ? `type:${type}` : undefined}>
+  <main id="main" data-pagefind-body={search ? '' : undefined} data-pagefind-meta={search ? `type:${type}` : undefined} data-pagefind-filter={search ? `type:${type === 'Page' ? 'page' : 'news'}` : undefined}>
     <slot />
   </main>
   <Footer />
   <div class="scrollbar" aria-hidden="true"><div class="sb-fill"></div><div class="sb-dots"></div><div class="sb-thumb"><svg class="sb-ring" viewBox="0 0 56 56"><circle cx="28" cy="28" r="26" /></svg><span class="sb-oly">OLY</span><span class="sb-pct"></span></div></div>
 
-  <dialog class="search-dialog" id="search" aria-label={tr.search}>
-    <div class="sd-box">
-      <form class="sd-form" role="search" onsubmit="return false">
-        <svg class="icon"><use href="#i-search" /></svg>
-        <label class="sr-only" for="sd-q">{tr.search}</label>
-        <input id="sd-q" type="search" placeholder={tr.search} autocomplete="off" spellcheck="false" />
-        <button class="icon-btn" type="button" data-close-search aria-label={tr.close}><svg class="icon"><use href="#i-close" /></svg></button>
-      </form>
-      <div class="sd-results" aria-live="polite"></div>
-    </div>
-  </dialog>
+  <SearchDialog />
 
   <script>
     // Photos fade in once loaded (their dominant colour shows meanwhile); in lite mode the 480px copy is used
@@ -160,6 +152,7 @@ const original = ORIGIN + (origPath ?? stripLang(current));
   </script>
   <script>
     import { swipeToClose } from '../lib/swipe';
+    import { bootSearch } from '../search/boot';
     const body = document.body;
     const BASE = body.dataset.base || '';
     document.documentElement.classList.add('js');
@@ -261,56 +254,14 @@ const original = ORIGIN + (origPath ?? stripLang(current));
       });
     });
 
-    // Search (Pagefind, static index)
-    const dlg = document.getElementById('search') as HTMLDialogElement;
-    const input = document.getElementById('sd-q') as HTMLInputElement;
-    const out = dlg.querySelector('.sd-results') as HTMLElement;
-    let pf: any = null; let pfLoading: Promise<any> | null = null; let seq = 0; let timer = 0;
-    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-    const loadPf = () => pfLoading ??= import(/* @vite-ignore */ `${BASE}/pagefind/pagefind.js`).then(async (m) => { await m.options({ excerptLength: 22 }); m.init(); pf = m; return m; }).catch(() => { pfLoading = null; return null; });
-    const open = () => { dlg.showModal(); input.focus(); loadPf(); };
-    document.querySelectorAll('[data-open-search]').forEach((b) => b.addEventListener('click', open));
-    document.querySelector('[data-close-search]')?.addEventListener('click', () => dlg.close());
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    swipeToClose(dlg, 'y');
-    document.addEventListener('keydown', (e) => { if (e.key === '/' && !dlg.open && !(e.target as HTMLElement).closest('input,textarea,select')) { e.preventDefault(); open(); } });
-    const TYPE_ORDER: Record<string, number> = { Page: 0, 'Best Practice': 2, News: 3 };
-    async function run(q: string) {
-      const my = ++seq;
-      if (q.trim().length < 2) { out.innerHTML = ''; return; }
-      const m = pf || (await loadPf()); if (my !== seq) return;
-      if (!m) { out.innerHTML = ''; return; }
-      const res = await m.search(q); if (my !== seq) return;
-      const data = await Promise.all(res.results.slice(0, 30).map((r: any) => r.data())); if (my !== seq) return;
-      const ql = q.trim().toLowerCase();
-      data.sort((a: any, b: any) => {
-        const ea = (a.meta.title || '').toLowerCase() === ql ? -10 : 0, eb = (b.meta.title || '').toLowerCase() === ql ? -10 : 0;
-        return (ea + (TYPE_ORDER[a.meta.type] ?? 1)) - (eb + (TYPE_ORDER[b.meta.type] ?? 1));
-      });
-      document.dispatchEvent(new CustomEvent('woa:search', { detail: { q, n: res.results.length } }));
-      if (!data.length) { out.innerHTML = `<p class="sd-empty">${document.body.dataset.noResults || 'No results'}</p>`; return; }
-      out.innerHTML = `<ul>${data.slice(0, 20).map((d: any) => `<li><a href="${esc(d.url)}"><span class="sd-type">${esc(d.meta.type || '')}</span><span class="sd-title">${esc(d.meta.title || '')}</span><span class="sd-ex">${d.excerpt}</span></a></li>`).join('')}</ul>`;
-    }
-    input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 160); });
+    // Search: the window opens with the search buttons, Ctrl/Cmd+K and "/" (src/search/boot.ts; the rest loads on first open)
+    bootSearch();
+    const dlg = document.getElementById('search') as HTMLDialogElement | null;
+    if (dlg) swipeToClose(dlg, 'y');
   </script>
   <style is:global>
     .skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; background: var(--c-black); color: var(--c-white); border-radius: var(--radius); }
     .skip:focus { top: 12px; }
-    .search-dialog { width: min(760px, calc(100% - 24px)); max-height: min(80vh, 760px); margin: 8vh auto auto; padding: 0; border: 0; border-radius: var(--radius-lg); box-shadow: 0 24px 64px rgba(0, 0, 0, .3); }
-    .search-dialog::backdrop { background: rgba(0, 0, 0, .55); }
-    .sd-box { display: flex; flex-direction: column; max-height: inherit; }
-    .sd-form { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px; border-bottom: 1px solid var(--c-grey-200); }
-    .sd-form input { flex: 1; min-width: 0; border: 0; outline: none; font-size: 1.25rem; padding: 12px 0; background: transparent; }
-    .sd-form input::-webkit-search-cancel-button { display: none; }
-    .sd-results { overflow-y: auto; }
-    .sd-results ul { list-style: none; margin: 0; padding: 8px; }
-    .sd-results a { display: grid; gap: 4px; padding: 14px 16px; border-radius: var(--radius); transition: background var(--t); }
-    .sd-results a:hover, .sd-results a:focus-visible { background: var(--c-grey-50); }
-    .sd-type { font-size: var(--fs-xs); font-weight: 600; color: var(--c-grey-600); }
-    .sd-title { font-weight: 700; line-height: 1.3; }
-    .sd-ex { font-size: var(--fs-small); color: var(--c-grey-700); }
-    .sd-ex mark { background: rgba(182, 166, 127, .45); color: inherit; padding: 0 1px; }
-    .sd-empty { padding: 24px; color: var(--c-grey-600); }
   </style>
   <script>
     // Custom scroll bar on wide screens with a mouse: a gold "OLY" disc rides a thin rail, can be dragged, the rail can be clicked.

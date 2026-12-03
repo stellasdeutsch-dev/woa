@@ -1,0 +1,334 @@
+{
+ "_": "Words people type for what the site calls otherwise, used by the site search (src/search/lexicon.js). syn: a whole query and the page name (labels.json) it leads to; word: one word inside a longer query; ask: a whole question (a regular expression over the query without accents, no flags) and the page name it leads to; stop: connector words that never end a suggestion. Keys are compared without accents. Every target is the name of a page or document that exists on the site in that language.",
+ "syn": {
+  "en": {
+   "post-nominal": "oly",
+   "post nominal": "oly",
+   "postnominal": "oly",
+   "post-nominal letters": "oly",
+   "post nominal letters": "oly",
+   "oly letters": "oly",
+   "letters after my name": "oly",
+   "initials": "oly",
+   "certificate": "oly",
+   "oly certificate": "oly",
+   "register oly": "oly",
+   "email": "olympian.org email",
+   "e-mail": "olympian.org email",
+   "mail": "olympian.org email",
+   "olympian email": "olympian.org email",
+   "olympian mail": "olympian.org email",
+   "olympians email": "olympian.org email",
+   "email address": "olympian.org email",
+   "funding": "grants",
+   "fund": "grants",
+   "funds": "grants",
+   "money": "grants",
+   "subsidy": "grants",
+   "subsidies": "grants",
+   "mental health": "health",
+   "wellbeing": "health",
+   "well-being": "health",
+   "well being": "health",
+   "health study": "health",
+   "medical": "health",
+   "directory": "noa directory",
+   "find my noa": "noa directory",
+   "my noa": "noa directory",
+   "association": "noa directory",
+   "associations": "noa directory",
+   "national olympians association": "noa directory",
+   "national olympians associations": "noa directory",
+   "noa list": "noa directory",
+   "forum": "world olympians forum",
+   "contact": "contact us",
+   "contacts": "contact us",
+   "phone": "contact us",
+   "telephone": "contact us",
+   "address": "contact us",
+   "leaders": "leadership",
+   "board": "leadership",
+   "executive board": "leadership",
+   "president": "leadership",
+   "gdpr": "privacy policy",
+   "privacy": "privacy policy",
+   "ibm": "skillsbuild",
+   "skills": "skillsbuild",
+   "skills build": "skillsbuild",
+   "statutes": "constitution",
+   "bylaws": "constitution"
+  },
+  "fr": {
+   "post-nominal": "oly",
+   "post nominal": "oly",
+   "lettres oly": "oly",
+   "titre oly": "oly",
+   "initiales": "oly",
+   "certificat": "oly",
+   "certificat oly": "oly",
+   "email": "olympian.org email",
+   "e-mail": "olympian.org email",
+   "mail": "olympian.org email",
+   "courriel": "olympian.org email",
+   "adresse email": "olympian.org email",
+   "financement": "subventions",
+   "financements": "subventions",
+   "aide financiere": "subventions",
+   "bourse": "subventions",
+   "bourses": "subventions",
+   "grant": "subventions",
+   "grants": "subventions",
+   "sante mentale": "santé",
+   "bien-etre": "santé",
+   "bien etre": "santé",
+   "health": "santé",
+   "annuaire": "annuaire des ano",
+   "repertoire": "annuaire des ano",
+   "directory": "annuaire des ano",
+   "trouver mon ano": "annuaire des ano",
+   "mon ano": "annuaire des ano",
+   "association": "annuaire des ano",
+   "associations": "annuaire des ano",
+   "forum": "world olympians forum",
+   "contact": "contactez-nous",
+   "contacts": "contactez-nous",
+   "nous contacter": "contactez-nous",
+   "telephone": "contactez-nous",
+   "adresse": "contactez-nous",
+   "coordonnees": "contactez-nous",
+   "dirigeants": "leadership",
+   "conseil d'administration": "leadership",
+   "president": "leadership",
+   "histoire": "historique",
+   "confidentialite": "conditions générales",
+   "rgpd": "conditions générales",
+   "inscription": "oly",
+   "inscription oly": "oly"
+  },
+  "es": {
+   "post-nominal": "oly",
+   "post nominal": "oly",
+   "letras oly": "oly",
+   "titulo oly": "oly",
+   "iniciales": "oly",
+   "certificado": "oly",
+   "certificado oly": "oly",
+   "email": "olympian.org email",
+   "e-mail": "olympian.org email",
+   "mail": "olympian.org email",
+   "correo": "olympian.org email",
+   "correo electronico": "olympian.org email",
+   "subvencion": "grants",
+   "subvenciones": "grants",
+   "subsidio": "grants",
+   "subsidios": "grants",
+   "financiacion": "grants",
+   "financiamiento": "grants",
+   "fondos": "grants",
+   "beca": "grants",
+   "becas": "grants",
+   "salud mental": "salud",
+   "bienestar": "salud",
+   "health": "salud",
+   "directorio": "directorio anao",
+   "directory": "directorio anao",
+   "encontrar mi noa": "directorio anao",
+   "mi noa": "directorio anao",
+   "anao": "directorio anao",
+   "asociacion": "directorio anao",
+   "asociaciones": "directorio anao",
+   "foro": "world olympians forum",
+   "forum": "world olympians forum",
+   "contacto": "contáctenos",
+   "contactar": "contáctenos",
+   "contact": "contáctenos",
+   "telefono": "contáctenos",
+   "direccion": "contáctenos",
+   "dirigentes": "liderazgo",
+   "junta directiva": "liderazgo",
+   "presidente": "liderazgo",
+   "privacidad": "política de privacidad",
+   "inscripcion": "oly",
+   "inscripcion oly": "oly",
+   "registro": "oly",
+   "registro oly": "oly"
+  }
+ },
+ "word": {
+  "en": {
+   "funding": "grants",
+   "subsidy": "grants",
+   "wellbeing": "health",
+   "well-being": "health",
+   "telephone": "contact",
+   "phone": "contact"
+  },
+  "fr": {
+   "financement": "subventions",
+   "courriel": "email",
+   "bien-etre": "santé"
+  },
+  "es": {
+   "financiacion": "subvenciones",
+   "subsidio": "subvenciones",
+   "correo": "email",
+   "bienestar": "salud"
+  }
+ },
+ "ask": {
+  "en": [
+   [
+    "^(how|where) (do|can|to|should) (i |we |you )?(get|obtain|receive|use|apply for|register for|sign up for) (the |my |an |a )?(oly|post-?nominal)",
+    "oly"
+   ],
+   [
+    "^what (is|are|does) (the )?(oly|post-?nominal)",
+    "oly"
+   ],
+   [
+    "^(how|where) (do|can|to) (i |we )?(get|create|register|set up|open|apply for) (an? |my )?(olympian\\.org |olympian )?e-?mail",
+    "olympian.org email"
+   ],
+   [
+    "(apply|application|applications|deadline).*(grant|fund)|(grant|fund).*(apply|application|deadline)",
+    "grants"
+   ],
+   [
+    "^(how|where) (do|can|to) (i |we )?(find|contact|reach|join) (my |our |a |the )?(noa|national olympians association)",
+    "noa directory"
+   ],
+   [
+    "^(how|where) (do|can|to) (i |we )?(contact|reach|email|write to) (the )?woa",
+    "contact us"
+   ],
+   [
+    "^what is (the )?woa|^who (is|are) (the )?woa",
+    "about"
+   ],
+   [
+    "^who (is|are) (the )?(president|board|leaders?)",
+    "leadership"
+   ]
+  ],
+  "fr": [
+   [
+    "^comment (obtenir|avoir|demander|recevoir|utiliser) (le |la |les |mes |mon )?(titre |lettres )?oly",
+    "oly"
+   ],
+   [
+    "^qu'?est[- ]ce (que|qu') ?(le |l')?oly",
+    "oly"
+   ],
+   [
+    "^comment (s'inscrire|m'inscrire|s inscrire|m inscrire)",
+    "oly"
+   ],
+   [
+    "^comment (obtenir|creer|avoir) (une |mon )?(adresse )?(e-?mail|courriel)",
+    "olympian.org email"
+   ],
+   [
+    "(demander|demande|deposer|obtenir).*(subvention|financement)",
+    "subventions"
+   ],
+   [
+    "^comment (trouver|contacter|joindre) (mon |une |l'|notre )?(ano|association)",
+    "annuaire des ano"
+   ],
+   [
+    "^comment (contacter|joindre|ecrire a) (la )?woa",
+    "contactez-nous"
+   ]
+  ],
+  "es": [
+   [
+    "^como (obtengo|obtener|consigo|conseguir|solicito|solicitar|uso|usar) (el |la |las |mis )?(titulo |letras )?oly",
+    "oly"
+   ],
+   [
+    "^que (es|son) (el |la |las )?oly",
+    "oly"
+   ],
+   [
+    "^como (me registro|registrarme|inscribirme|me inscribo)",
+    "oly"
+   ],
+   [
+    "^como (obtengo|obtener|creo|crear|consigo) (un |una |mi )?(correo|e-?mail)",
+    "olympian.org email"
+   ],
+   [
+    "(solicitar|solicitud|pedir|obtener).*(subvencion|subsidio|beca|financiacion)",
+    "grants"
+   ],
+   [
+    "^como (encuentro|encontrar|contacto|contactar) (a )?(mi |una |la )?(noa|anao|asociacion)",
+    "directorio anao"
+   ],
+   [
+    "^como (contacto|contactar|escribir) (a )?(la )?woa",
+    "contáctenos"
+   ]
+  ]
+ },
+ "stop": [
+  "the",
+  "a",
+  "an",
+  "of",
+  "for",
+  "to",
+  "in",
+  "on",
+  "and",
+  "or",
+  "with",
+  "by",
+  "at",
+  "from",
+  "is",
+  "are",
+  "how",
+  "do",
+  "does",
+  "can",
+  "i",
+  "my",
+  "what",
+  "where",
+  "who",
+  "le",
+  "la",
+  "les",
+  "des",
+  "du",
+  "de",
+  "d",
+  "l",
+  "et",
+  "ou",
+  "pour",
+  "en",
+  "au",
+  "aux",
+  "un",
+  "une",
+  "sur",
+  "par",
+  "avec",
+  "comment",
+  "el",
+  "los",
+  "las",
+  "del",
+  "y",
+  "o",
+  "para",
+  "una",
+  "por",
+  "con",
+  "al",
+  "como",
+  "que"
+ ]
+}

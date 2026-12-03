@@ -1,0 +1,11 @@
+---
+// What the site search shows under a result: where the page lives (its breadcrumbs, without Home and without the page itself)
+// and, for a news item, its date. Hidden, and left out of the indexed text; scripts/build-search.mjs indexes it as metadata.
+import { L, type Lang } from '../lib/i18n';
+interface Props { crumbs?: { label: string; href?: string }[]; lang: Lang; date?: string | null }
+const { crumbs = [], lang, date } = Astro.props;
+const clean = (s: string) => s.replace(/[|;]+/g, ' ').replace(/\s+/g, ' ').trim();
+const trail = crumbs.filter(c => c.href).map(c => `${clean(c.label)}|${L(c.href!, lang)}`).join(';');
+---
+{trail && <span hidden data-pagefind-ignore data-pagefind-meta="crumbs">{trail}</span>}
+{date && <span hidden data-pagefind-ignore data-pagefind-meta="date">{date}</span>}

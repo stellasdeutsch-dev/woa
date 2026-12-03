@@ -1,0 +1,38 @@
+---
+// The search results page in each language: /search/, /fr/search/, /es/search/ (src/search/page.ts fills it).
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { url } from '../../../lib/site';
+import { LANG_PARAMS, pageLang, t, L, navLabel } from '../../../lib/i18n';
+import { quickLinks, searchTexts } from '../../../lib/search-ui';
+export function getStaticPaths() { return LANG_PARAMS; }
+const lang = pageLang(Astro.params); const tr = t(lang) as Record<string, string>;
+const MODES = [['all', tr.all], ['pages', tr.pages], ['news', navLabel('/news/', 'News', lang)], ['docs', tr.searchDocuments]];
+---
+<Base title={tr.search} search={false} noindex>
+  <PageHero title={tr.search} compact>
+    <div class="sr-combo">
+      <form class="sr-form" role="search" id="sr-form" action={url(L('/search/', lang))} method="get">
+        <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+        <label class="sr-only" for="sr-q">{tr.search}</label>
+        <input id="sr-q" name="q" type="search" placeholder={tr.searchPlaceholder} role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sr-sug" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="200" />
+        <button class="btn btn-gold" type="submit">{tr.search}</button>
+      </form>
+      <div class="sr-sug" id="sr-sug" role="listbox" aria-label={tr.searchSuggestions} hidden></div>
+    </div>
+  </PageHero>
+  <section class="section-tight">
+    <div class="container sr-wrap" data-search-page data-i18n={JSON.stringify({ ...searchTexts(lang), resultsFor: tr.searchResultsFor })} data-quick={JSON.stringify(quickLinks(lang))}>
+      <div class="pills sr-modes" role="group" aria-label={tr.searchShow}>
+        {MODES.map(([v, l]) => <button class="pill" type="button" data-mode={v} aria-pressed={v === 'all' ? 'true' : 'false'}>{l}</button>)}
+      </div>
+      <p class="sr-sum" id="sr-sum" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="sr-res" id="sr-res"></div>
+      <noscript><p class="sr-sum">{tr.searchNoJs}</p></noscript>
+    </div>
+  </section>
+</Base>
+<script>
+  import { initSearchPage } from '../../../search/page';
+  initSearchPage();
+</script>

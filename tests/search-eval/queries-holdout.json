@@ -1,0 +1,39 @@
+{
+ "_": "Held-out queries, written after the search was tuned on queries.json and not used for tuning: a check that the gains are not only on the queries the search was built against. Run with QUERIES=queries-holdout.json.",
+ "en": [
+  { "q": "Olympian Reunions", "kind": "name", "expect": ["/oly-house/olympian-reunions/2022/"] },
+  { "q": "Service to Society", "kind": "name", "expect": ["/grants/service-to-society/"] },
+  { "q": "vision", "kind": "name", "expect": ["/woa/about/vision/"] },
+  { "q": "olympain", "kind": "typo", "expect": ["/olympians/"] },
+  { "q": "wellbeing", "kind": "synonym", "expect": ["/olympians/health/"] },
+  { "q": "board members", "kind": "synonym", "expect": ["/woa/leadership/"] },
+  { "q": "how do I register for an Olympian email", "kind": "question", "expect": ["/olympians/olympian-org-email/", "/olympians/olympian-org-email/register/"] },
+  { "q": "Olympic values", "kind": "topic", "expect": ["/woa/about/values/", "/woa/olympism/"] },
+  { "q": "Germany", "kind": "country", "expect": ["/noas/noa-directory/"] },
+  { "q": "athletes commission terms of reference", "kind": "document", "expect": ["/library/noa_guide/nzoc_athletes_commission_terms_of_reference.pdf"] }
+ ],
+ "fr": [
+  { "q": "Marques et marketing", "kind": "name", "expect": ["/fr/noas/noa-guide/branding-and-marketing/"] },
+  { "q": "Gestion des finances", "kind": "name", "expect": ["/fr/noas/noa-guide/finance-management/"] },
+  { "q": "Présentation", "kind": "name", "expect": ["/fr/woa/about/"] },
+  { "q": "buts", "kind": "name", "expect": ["/fr/woa/about/goals/"] },
+  { "q": "missoin", "kind": "typo", "expect": ["/fr/woa/about/mission/"] },
+  { "q": "Allemagne", "kind": "country", "expect": ["/fr/noas/noa-directory/"] },
+  { "q": "comment trouver mon association", "kind": "question", "expect": ["/fr/noas/noa-directory/"] },
+  { "q": "liste des ANO", "kind": "topic", "expect": ["/fr/noas/noa-directory/", "/fr/noas/"] },
+  { "q": "aide financiere", "kind": "synonym", "expect": ["/fr/noas/grants/", "/fr/grants/development-grants/"] },
+  { "q": "etude sante", "kind": "accents", "expect": ["/fr/olympians/health/"] }
+ ],
+ "es": [
+  { "q": "Marcas y Marketing", "kind": "name", "expect": ["/es/noas/noa-guide/branding-and-marketing/"] },
+  { "q": "Misión", "kind": "name", "expect": ["/es/woa/about/mission/"] },
+  { "q": "mision", "kind": "accents", "expect": ["/es/woa/about/mission/"] },
+  { "q": "metas", "kind": "name", "expect": ["/es/woa/about/goals/"] },
+  { "q": "Visión general", "kind": "name", "expect": ["/es/noas/noa-guide/"] },
+  { "q": "politica de privacidad", "kind": "accents", "expect": ["/es/privacy-policy/"] },
+  { "q": "Alemania", "kind": "country", "expect": ["/es/noas/noa-directory/"] },
+  { "q": "becas", "kind": "synonym", "expect": ["/es/noas/grants/", "/es/grants/development-grants/"] },
+  { "q": "como encontrar mi asociacion", "kind": "question", "expect": ["/es/noas/noa-directory/"] },
+  { "q": "estudio de salud", "kind": "topic", "expect": ["/es/olympians/health/"] }
+ ]
+}

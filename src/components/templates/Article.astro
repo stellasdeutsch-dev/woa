@@ -3,6 +3,7 @@ import StoryCard from '../StoryCard.astro';
 import { prose, b, fmtDate, url, ORIGIN, imgOk, vt, imgSize, srcset } from '../../lib/site';
 import { crumbsFor, type Story } from '../../lib/data';
 import { langOf, L, t, fmtDateL, navLabel } from '../../lib/i18n';
+import SearchMeta from '../SearchMeta.astro';
 interface Props { story: Story; related: Story[]; kind: 'News' | 'Best Practice'; listHref: string; prev?: Story; next?: Story }
 const { story, related, kind, prev, next } = Astro.props;
 const lang = langOf(Astro.url.pathname); const tr = t(lang);
@@ -21,6 +22,7 @@ const crumbs = crumbsFor(story, lang);
       <a href={url(L('/', lang))}>{tr.home}</a>
       {crumbs.slice(0, -1).map(c => (<><svg class="icon"><use href="#i-chevron" /></svg><a href={url(c.href!)}>{c.label}</a></>))}
     </nav>
+    <SearchMeta crumbs={crumbs.slice(0, -1)} lang={lang} date={story.date ? fmtDateL(story.date, lang) : null} />
     <h1>{story.title}</h1>
     <div class="art-meta">
       {story.date && <p class="card-meta art-date"><svg class="icon"><use href="#i-calendar" /></svg><time datetime={story.date}>{fmtDateL(story.date, lang)}</time></p>}

@@ -5,10 +5,13 @@
   "main": "index.js",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/resize-images.mjs && astro build && node scripts/doc-covers-html.mjs && node scripts/sitemap.mjs && pagefind --site dist --glob \"**/*.html\"",
+    "build": "node scripts/resize-images.mjs && astro build && node scripts/doc-covers-html.mjs && node scripts/sitemap.mjs && node scripts/build-search.mjs",
     "preview": "astro preview",
     "extract": "node scripts/extract.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "doc-text": "node scripts/extract-doc-text.mjs",
+    "test": "node --test src/search/*.test.js",
+    "search-eval": "node tests/search-eval/run.mjs"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +20,7 @@
   "devDependencies": {
     "cheerio": "^1.2.0",
     "pagefind": "^1.6.0",
+    "pdfjs-dist": "^6.5.438",
     "playwright": "^1.65.1",
     "sharp": "^0.34.5"
   },

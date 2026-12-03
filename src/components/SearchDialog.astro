@@ -1,0 +1,29 @@
+---
+// The search window. Opened by the search buttons ([data-open-search]), Ctrl/Cmd+K and «/» (src/search/boot.ts); filled by
+// src/search/window.ts. Quick links use the menu's own labels; every other word is a service text from site.json.
+import { url } from '../lib/site';
+import { langOf, L, t } from '../lib/i18n';
+import { quickLinks, searchTexts } from '../lib/search-ui';
+const lang = langOf(Astro.url.pathname); const tr = t(lang) as Record<string, string>;
+const QUICK = quickLinks(lang);
+---
+<dialog class="search-dialog" id="search" aria-label={tr.search} data-i18n={JSON.stringify(searchTexts(lang))} data-quick={JSON.stringify(QUICK)}>
+  <div class="sd-box">
+    <form class="sd-form" role="search" action={url(L('/search/', lang))} method="get">
+      <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+      <label class="sr-only" for="sd-q">{tr.search}</label>
+      <input id="sd-q" name="q" type="search" placeholder={tr.searchPlaceholder} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="200" />
+      <button class="icon-btn" type="button" data-close-search aria-label={tr.close} title={tr.close}><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+    </form>
+    <div class="sd-sug" id="sd-sug" role="group" aria-label={tr.searchSuggestions} hidden></div>
+    <div class="sd-body" id="sd-body">
+      <h2 class="s-head">{tr.searchQuick}</h2>
+      <div class="s-grid">{QUICK.map(x => <a class="s-item" href={x.u}><svg class="icon" aria-hidden="true"><use href={`#i-${x.i}`} /></svg><span class="s-text"><span class="s-title">{x.t}</span></span></a>)}</div>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="sd-status"></p>
+    <div class="sd-foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> {tr.searchChoose}</span>
+      <span><kbd>↵</kbd> {tr.searchOpen}</span>
+    </div>
+  </div>
+</dialog>

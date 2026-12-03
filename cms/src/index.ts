@@ -214,6 +214,16 @@ const UI_WHERE: Record<string, string> = {
   year: 'Year filter above lists of news', pages: 'Page numbers under lists (read out by screen readers)', onPage: 'Heading of the "On this page" box on long pages', section: 'Section filter and tabs label',
   playVideo: 'Play button on videos', showLess: 'Button that folds a long text back after "Read More"', formSent: 'Message after a form has been sent', formFailed: 'Message when a form could not be sent',
   formOriginal: 'Link to the olympians.org form, shown when sending fails', formGroup: 'Error under a group of tick boxes when none is ticked',
+  searchPlaceholder: 'Search window and results page: grey hint inside the empty search field', searchSuggestions: 'Search: name of the suggestions list (read out by screen readers)',
+  searchQuick: 'Search window: heading of the quick links shown before typing', searchRecent: 'Search window: heading of the pages visited in this tab', searchRelated: 'Search window: heading of the page names that contain the query',
+  searchDocuments: 'Search: heading of the documents group and the Documents filter', searchSearching: 'Search: shown while results load', searchShowingFor: 'Search: note when a typo was corrected; {q} is the corrected query',
+  searchDidYouMean: 'Search: offer of a likely spelling when nothing is found', searchOtherLangs: 'Search: heading of results found in the other two languages', searchNothing: 'Search: title when nothing is found; {q} is the query',
+  searchHint: 'Search: advice under "No results"', searchWrite: 'Search: line before the contact email when nothing helps', searchAllFor: 'Search window: link to the results page; {q} is the query',
+  searchFound: 'Search window: number of results read out by screen readers; {n} is the number', searchFound1: 'Search window: the same for one result',
+  searchResultsFor: 'Results page: line above the results; {n} number, {q} query', searchResultsFor1: 'Results page: the same for one result', searchListedOn: 'Search: before the name of the page that lists a document',
+  searchPageN: 'Search: page of a document where the words are; {n} is the page number', searchInDocs: 'Search: heading of matches inside the text of documents', searchMore: 'Results page: button that shows the next results',
+  searchChoose: 'Search window footer: after the arrow keys', searchOpen: 'Search window footer: after the Enter key', searchShow: 'Results page: name of the All / Pages / News / Documents filter (screen readers)',
+  searchPath: 'Search: name of the path above a result (screen readers)', searchNoJs: 'Results page: shown when JavaScript is off', searchDocsAll: 'Results page: link to the Documents filter under document matches',
 };
 
 async function ensureLocales(strapi: Core.Strapi) {
