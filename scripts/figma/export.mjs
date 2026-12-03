@@ -345,11 +345,13 @@ function collect() {
 const browser = await chromium.launch({ args: ['--mute-audio'] });
 const manifest = [];
 for (const spec of specs) {
-  const [slug, p] = spec.split('=');
+  const i = spec.indexOf('='); const slug = spec.slice(0, i), p = spec.slice(i + 1); // the path may hold '=' (?q=…)
   for (const W of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: W, height: 900 }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
     await page.goto(base + p, { waitUntil: 'networkidle' });
+    // pages that render their content in the browser (search results) need a moment after the network settles
+    if (process.env.EXPORT_WAIT) await page.waitForTimeout(+process.env.EXPORT_WAIT);
     await page.addStyleTag({ content: FIGMA_CSS });
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); } window.scrollTo(0, 0); });
     await page.evaluate(async () => { await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 5000); }))); await document.fonts.ready; });

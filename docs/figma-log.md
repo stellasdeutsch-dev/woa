@@ -50,6 +50,7 @@ File: https://www.figma.com/design/kx3ZwhUEKX24AXTrU0qMH1 (team shyngysnar's tea
 | WOF Attendees | 14:1621 | 38:23023 | 38:23657 | 38:23341 |
 | Home FR / NOAs FR | 44:14896 | 83:5779 · 87:1788 | 83:6167 · 87:2496 | 83:6529 · 87:3167 |
 | Home ES / NOAs ES | 44:14911 | 83:9252 · 87:3639 | 83:8496 · 87:4348 | 83:8867 · 87:5014 |
+| Search | 121:1850 | 121:1139 | 121:612 | 121:2 |
 | Page not found | 14:1622 | 38:21069 | 38:21233 | 38:21158 |
 
 Prototype: 1785 click links (menu, footer, breadcrumbs, buttons), start: Home 1440 / 834 / 390. Frames updated on the evening of 14.11.2026 for the new structure: a four-section menu, the home page as a story, section pages WOA / Olympians / NOAs.
@@ -218,3 +219,8 @@ New page "About WOA — scroll stories (15 variants)" (64:2). Each variant has 4
 - All Russian texts and layer names in Figma are now in English: the 25-sites report (181 texts), the 15 scroll stories (105 texts, "Step 1–4" frames), the visuals examples (19 texts), section names ("— olympians.org as is", "Current site v1", "(draft …)") and the Design System typography section.
 - Left as on the original site: the Russian title of the NOA Guide PDF and "русский" in the language switcher; their layers are named "NOA Guide title in Russian (original)" and "Language — Russian (original)".
 - `scripts/figma/swap-screens.js` now looks for the "Archive" page.
+
+## 03.12.2026: Bolashak-style search
+- New section "Search" (121:1850) after "Page not found": the results page `/search/?q=grants` at 1440 / 834 / 390 (121:1139, 121:612, 121:2) as editable frames, with header and footer links copied from News (155).
+- Below it, "Search window": six states as screenshots at 1440 and 390 (before typing, typing with suggestions, results grouped, typo corrected, other languages, nothing found). The window is a dialog over the page, so it is shown as screens, not editable layers.
+- `scripts/figma/export.mjs`: a path may now contain "=" (`Search=/search/?q=grants`), and `EXPORT_WAIT=<ms>` waits for pages that render their content in the browser.
