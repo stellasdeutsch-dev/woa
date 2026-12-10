@@ -224,3 +224,7 @@ New page "About WOA — scroll stories (15 variants)" (64:2). Each variant has 4
 - New section "Search" (121:1850) after "Page not found": the results page `/search/?q=grants` at 1440 / 834 / 390 (121:1139, 121:612, 121:2) as editable frames, with header and footer links copied from News (155).
 - Below it, "Search window": six states as screenshots at 1440 and 390 (before typing, typing with suggestions, results grouped, typo corrected, other languages, nothing found). The window is a dialog over the page, so it is shown as screens, not editable layers.
 - `scripts/figma/export.mjs`: a path may now contain "=" (`Search=/search/?q=grants`), and `EXPORT_WAIT=<ms>` waits for pages that render their content in the browser.
+
+## 10.12.2026: Screens laid out in rows
+- The Screens page sections no longer sit in one long column. They are in seven rows by site area, left to right: 1) Home, WOA, Olympians, NOAs; 2) About, History, Olympism, Leadership, Contact Us; 3) OLY, Olympian.org Email, Health, Olympians for Life, WOF, WOF Attendees, SkillsBuild; 4) NOA Directory, Grants, NOA Guide; 5) the six NOA Guide chapters; 6) News, News article, Best Practices, OLY House, Search, Page not found; 7) Français, Español.
+- Only the sections moved; frames, layers and prototype links are unchanged. Page height went from about 292,000 px to 106,000 px.
