@@ -639,7 +639,7 @@ p { margin: 0; text-wrap: pretty; }
 .ld-people { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5) var(--sp-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 834px) { .ld-people { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .ld-people a { display: grid; gap: 6px; }
-.ld-portrait { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: var(--c-grey-100); margin-bottom: var(--sp-2); }
+.ld-portrait { display: block; aspect-ratio: 680 / 520; border-radius: var(--radius-lg); overflow: hidden; background: var(--c-grey-100); margin-bottom: var(--sp-2); }
 .ld-portrait img { width: 100%; height: 100%; object-fit: cover; transition: transform 800ms var(--ease-out); }
 .ld-people a:hover img { transform: scale(1.05); }
 .ld-portrait .media-ph { transition: color var(--t), background-color var(--t); }
