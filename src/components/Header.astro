@@ -95,6 +95,11 @@ const isCur = (href: string, children?: { href: string }[]) => {
 
 <style>
   .site-header { position: sticky; top: 0; z-index: 50; background: var(--c-white); border-bottom: 1px solid var(--c-grey-200); }
+  /* glass: the page shows through, blurred, as it scrolls under the header; solid where blur is unsupported or less transparency is asked for */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header { background: rgba(255, 255, 255, .72); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom-color: rgba(0, 0, 0, .08); }
+  }
+  @media (prefers-reduced-transparency: reduce) { .site-header { background: var(--c-white); -webkit-backdrop-filter: none; backdrop-filter: none; } }
   .header-row { display: flex; align-items: center; gap: var(--sp-5); height: var(--header-h); }
   .logo { flex: none; display: block; transition: opacity var(--t); }
   .logo:hover { opacity: .75; }
