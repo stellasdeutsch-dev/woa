@@ -27,216 +27,173 @@ const ACTIONS = [
 ];
 ---
 <Base title={tr.org} type="Page" description={SX.ABOUT_LEAD.replace(/\s+/g, ' ').trim()}>
-  <div class="sp">
-  <!-- 1. Hero: centred heading, lead, two buttons, large framed photo -->
-  <section class="sp-hero">
-    <div class="container sp-hero-inner">
-      <h1 class="sp-h1" set:html={words(heroLine)} />
-      {heroRest && <p class="sp-lead">{heroRest}</p>}
-      <div class="sp-actions">
-        <a class="btn btn-gold" href={loc('/olympians/oly/')}><svg class="icon"><use href="#i-oly" /></svg>{OLY.title}</a>
-        <a class="btn btn-outline" href={loc('/woa/')}>WOA<svg class="icon icon-arrow"><use href="#i-arrow" /></svg></a>
+  <!-- 1. Opening: one sentence, full screen -->
+  <section class="hero home-open">
+    <div class="hero-bg"><img src={b('{{BASE}}/backgrounds/47.webp')} srcset={srcset('{{BASE}}/backgrounds/47.webp')} style={phColor('{{BASE}}/backgrounds/47.webp')} sizes="100vw" alt="" fetchpriority="high" /></div>
+    <div class="container home-open-inner">
+      <h1 class="home-open-title" set:html={words(heroLine)} />
+      {heroRest && <p class="home-open-lead">{heroRest}</p>}
+      <div class="hero-actions">
+        <a class="btn btn-gold btn-lg" href={loc('/olympians/oly/')}><svg class="icon"><use href="#i-oly" /></svg>{OLY.title}</a>
+        <a class="btn btn-outline btn-lg" href={loc('/woa/')}>WOA<svg class="icon icon-arrow"><use href="#i-arrow" /></svg></a>
       </div>
-    </div>
-    <div class="container">
-      <figure class="sp-frame sp-hero-frame"><img src={b('{{BASE}}/backgrounds/47.webp')} srcset={srcset('{{BASE}}/backgrounds/47.webp')} style={phColor('{{BASE}}/backgrounds/47.webp')} sizes="(min-width: 1280px) 1200px, 100vw" alt="" fetchpriority="high" /></figure>
     </div>
   </section>
 
-  <!-- 2. Numbers: a quiet strip under the hero -->
-  <section class="sp-stats" id="numbers">
+  <!-- 2. Numbers -->
+  <section class="section bg-dark stats-band" id="numbers">
     <div class="container">
-      <dl class="sp-stats-row">
+      <dl class="big-stats">
         {SX.STATS.map((st, i) => <div><dt class="big-num" data-count={st.n} data-suffix={i === 0 ? '+' : ''} data-locale={lang}>{fmtNum(+st.n, lang)}{i === 0 ? '+' : ''}</dt><dd>{st.text}</dd></div>)}
       </dl>
     </div>
   </section>
 
-  <!-- 3. Mission: centred statement -->
-  <section class="sp-sec">
-    <div class="container sp-head">
-      <p class="sp-statement scrub" set:html={words(SX.MISSION)} />
-      <a class="btn btn-outline" href={url(SX.WOA.mission.href)}>{SX.WOA.mission.title}<svg class="icon icon-arrow"><use href="#i-arrow" /></svg></a>
+  <!-- 3. Mission, lighting up word by word while scrolling -->
+  <section class="section home-mission">
+    <div class="container">
+      <p class="ld-statement scrub" set:html={words(SX.MISSION)} />
+      <a class="link-arrow" href={url(SX.WOA.mission.href)}>{SX.WOA.mission.title}<svg class="icon"><use href="#i-arrow" /></svg></a>
     </div>
   </section>
 
-  <!-- 4. Three feature cards: framed photo, title, text, links -->
-  <section class="sp-sec sp-sec-tight">
+  <!-- 4. Three doors -->
+  <section class="section bg-grey home-doors-wrap">
     <div class="container">
-      <ul class="sp-cards">
+      <ul class="home-doors">
         {doors.map(d => (
-          <li><a class="sp-card" href={url(d.href)}>
-            <span class="sp-frame sp-card-frame"><img src={b(d.img)} srcset={srcset(d.img)} style={[phColor(d.img), vt('sec-' + d.key)].filter(Boolean).join(';')} sizes="(min-width: 1024px) 400px, 100vw" alt="" loading="lazy" /></span>
-            <strong class="sp-card-title">{d.title}</strong>
-            <span class="sp-card-text">{d.lead}</span>
-            <span class="sp-pills">{d.children.slice(0, 4).map(c => <span>{c.label}</span>)}</span>
-            <span class="sp-more">{d.title}<svg class="icon"><use href="#i-arrow" /></svg></span>
+          <li><a class="door" href={url(d.href)}>
+            <span class="door-photo"><img src={b(d.img)} srcset={srcset(d.img)} style={[phColor(d.img), vt('sec-' + d.key)].filter(Boolean).join(';')} sizes="(min-width: 1024px) 33vw, 100vw" alt="" loading="lazy" /></span>
+            <span class="door-body">
+              <strong class="door-title">{d.title}<svg class="icon"><use href="#i-arrow" /></svg></strong>
+              <span class="door-lead">{d.lead}</span>
+              <span class="door-links">{d.children.slice(0, 4).map(c => <span>{c.label}</span>)}</span>
+            </span>
           </a></li>
         ))}
       </ul>
     </div>
   </section>
 
-  <!-- 5. OLY: text left, framed visual right -->
-  <section class="sp-sec">
-    <div class="container sp-row">
-      <div class="sp-row-copy">
-        <h2 class="sp-h2">{OLY.title}</h2>
-        <p class="sp-row-lead scrub" set:html={words(OLY.ps[0])} />
-        <p class="sp-row-text">{OLY.ps[1]}</p>
+  <!-- 5. OLY -->
+  <section class="section bg-dark ld-oly">
+    <div class="container ld-oly-inner">
+      <figure class="ld-oly-mark"><img src={b('{{BASE}}/backgrounds/94.webp')} alt="Be OLY" loading="lazy" /></figure>
+      <div class="ld-copy">
+        <h2>{OLY.title}</h2>
+        <p class="ld-statement-sm scrub" set:html={words(OLY.ps[0])} />
+        <p class="muted-light">{OLY.ps[1]}</p>
         <a class="btn btn-gold" href={loc('/olympians/oly/')}><svg class="icon"><use href="#i-oly" /></svg>{OLY.title}</a>
       </div>
-      <figure class="sp-frame sp-row-frame"><img src={b('{{BASE}}/backgrounds/94.webp')} alt="Be OLY" loading="lazy" /></figure>
     </div>
   </section>
 
-  <!-- 6. Ways to take part: bento grid on grey -->
-  <section class="sp-sec sp-grey">
+  <!-- 6. Ways to take part -->
+  <section class="section">
     <div class="container">
-      <ul class="sp-bento">
-        {ACTIONS.map((x, i) => <li class={`sp-b${i}`}><a class={`sp-tile sp-tile-${x.tone}`} href={loc(x.href)}><span class="sp-tile-icon"><svg class="icon"><use href={`#i-${x.icon}`} /></svg></span><span class="sp-tile-label">{x.label}</span><svg class="icon sp-tile-arrow"><use href="#i-arrow" /></svg></a></li>)}
+      <ul class="home-actions">
+        {ACTIONS.map(x => <li><a class={`act act-${x.tone}`} href={loc(x.href)}><svg class="icon act-icon"><use href={`#i-${x.icon}`} /></svg><span class="act-label">{x.label}</span><svg class="icon act-arrow"><use href="#i-arrow" /></svg></a></li>)}
       </ul>
     </div>
   </section>
 
-  <!-- 7. News: centred head, lead story card, three cards -->
-  <section class="sp-sec">
+  <!-- 7. News -->
+  <section class="section bg-grey home-news">
     <div class="container">
-      <div class="sp-head sp-head-gap">
-        <h2 class="sp-h2">{newsLabel}</h2>
-        <a class="btn btn-outline" href={loc('/news/')}>{tr.more}<svg class="icon icon-arrow"><use href="#i-arrow" /></svg></a>
-      </div>
-      <a class="sp-news-lead" href={url(lead.path)}>
-        <span class="sp-news-photo">{imgOk(lead.img) && <img src={b(lead.img)} srcset={srcset(lead.img)} style={[phColor(lead.img), vt(lead.path)].filter(Boolean).join(';')} sizes="(min-width: 1024px) 640px, 100vw" alt="" loading="lazy" />}</span>
-        <span class="sp-news-body">
+      <div class="section-head"><h2>{newsLabel}</h2><a class="link-arrow" href={loc('/news/')}>{tr.more}<svg class="icon"><use href="#i-arrow" /></svg></a></div>
+      <a class="news-lead" href={url(lead.path)}>
+        <span class="news-lead-photo">{imgOk(lead.img) && <img src={b(lead.img)} srcset={srcset(lead.img)} style={[phColor(lead.img), vt(lead.path)].filter(Boolean).join(';')} sizes="(min-width: 1024px) 60vw, 100vw" alt="" loading="lazy" />}</span>
+        <span class="news-lead-body">
           <span class="news-date"><svg class="icon icon-sm"><use href="#i-calendar" /></svg><time datetime={lead.date}>{fmtDateL(lead.date, lang)}</time></span>
-          <strong class="sp-news-title">{lead.title}</strong>
-          {lead.excerpt && <span class="sp-news-text">{lead.excerpt}</span>}
-          <span class="sp-more">{tr.readMore}<svg class="icon"><use href="#i-arrow" /></svg></span>
+          <strong class="news-lead-title">{lead.title}</strong>
+          {lead.excerpt && <span class="news-lead-text">{lead.excerpt}</span>}
+          <span class="link-arrow">{tr.readMore}<svg class="icon"><use href="#i-arrow" /></svg></span>
         </span>
       </a>
-      <div class="grid grid-3 sp-news-more">{more.map(n => <StoryCard item={n} showExcerpt={false} />)}</div>
+      <div class="grid grid-3 news-more">{more.map(n => <StoryCard item={n} showExcerpt={false} />)}</div>
     </div>
   </section>
 
-  <!-- 8. OLY House: dark rounded closing panel -->
-  <section class="sp-close">
-    <div class="container">
-      <div class="sp-panel">
-        <div class="sp-panel-bg"><img src={b('{{BASE}}/backgrounds/63.webp')} srcset={srcset('{{BASE}}/backgrounds/63.webp')} style={phColor('{{BASE}}/backgrounds/63.webp')} sizes="(min-width: 1280px) 1200px, 100vw" alt="" loading="lazy" /></div>
-        <span class="house-mark"><img src={url('/images/logo-milano-cortina-2026.svg')} alt="Milano Cortina 2026" loading="lazy" /></span>
-        <h2 class="sp-h2">OLY House</h2>
-        <p class="sp-panel-lead">{SX.OLYMPIANS.house.head}</p>
-        <p class="sp-panel-text">{SX.OLYMPIANS.house.text}</p>
-        <a class="btn btn-gold" href={loc('/oly-house/')}><svg class="icon"><use href="#i-house" /></svg>OLY House</a>
-      </div>
+  <!-- 8. OLY House -->
+  <section class="hero ld-band home-house">
+    <div class="hero-bg"><img src={b('{{BASE}}/backgrounds/63.webp')} srcset={srcset('{{BASE}}/backgrounds/63.webp')} style={phColor('{{BASE}}/backgrounds/63.webp')} sizes="100vw" alt="" loading="lazy" /></div>
+    <div class="container ld-band-inner">
+      <span class="house-mark"><img src={url('/images/logo-milano-cortina-2026.svg')} alt="Milano Cortina 2026" loading="lazy" /></span>
+      <h2>OLY House</h2>
+      <p class="lead">{SX.OLYMPIANS.house.head}</p>
+      <p>{SX.OLYMPIANS.house.text}</p>
+      <a class="btn btn-gold" href={loc('/oly-house/')}><svg class="icon"><use href="#i-house" /></svg>OLY House</a>
     </div>
   </section>
-  </div>
 </Base>
 
 <style>
-  /* Home page in the style of the reference (docs/design-spec-superior.md): centred heads, framed visuals,
-     rounded cards with a hairline edge, airy sections. Montserrat and the WOA gold stay. */
-  .sp { --sp-ring: 0 0 0 1px rgba(103, 103, 103, .1), 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .04); --sp-soft: #f6f6f8; }
-  .sp .btn { min-height: 44px; padding: 0 18px 0 20px; border-radius: 12px; }
-  .sp .btn-gold:hover { background: var(--c-black); border-color: var(--c-black); color: var(--c-gold); }
-  .sp .btn-outline { border-color: transparent; background: var(--c-white); box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); }
-  .sp .btn-outline:hover { background: var(--c-black); color: var(--c-white); box-shadow: none; }
-  .sp .icon-arrow { transition: transform var(--t); }
-  .sp .btn:hover .icon-arrow { transform: translateX(3px); }
-
-  .sp-h1 { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; max-width: 18ch; margin-inline: auto; }
-  .sp-h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.625rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.02em; }
-  .sp-lead { max-width: 52ch; margin: 0 auto; font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); line-height: 1.55; color: var(--c-grey-700); }
-  .sp-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-
-  .sp-frame { margin: 0; padding: 10px; background: var(--sp-soft); border-radius: 32px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .04); }
-  .sp-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
-
-  .sp-hero { padding-block: clamp(56px, 30px + 6vw, 120px) 0; }
-  .sp-hero-inner { display: grid; gap: var(--sp-5); justify-items: center; text-align: center; margin-bottom: clamp(48px, 30px + 4vw, 80px); }
-  .sp-hero-inner .sp-actions { margin-top: var(--sp-3); }
-  .sp-hero-frame { aspect-ratio: 16 / 8; }
-  @media (max-width: 639px) { .sp-hero-frame { aspect-ratio: 4 / 3; padding: 6px; border-radius: 24px; } .sp-hero-frame img { border-radius: 18px; } }
-
-  .sp-stats { padding-block: clamp(48px, 30px + 4vw, 88px); }
-  .sp-stats-row { display: grid; gap: var(--sp-6); grid-template-columns: minmax(0, 1fr); margin: 0; text-align: center; }
-  @media (min-width: 834px) { .sp-stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sp-stats-row > div + div { border-left: 1px solid #e6e6eb; } }
-  .sp-stats-row > div { display: grid; gap: var(--sp-3); justify-items: center; padding-inline: var(--sp-5); }
-  .sp-stats-row .big-num { font-size: clamp(2.5rem, 1.6rem + 2.8vw, 3.75rem); font-weight: 600; }
-  .sp-stats-row dd { margin: 0; max-width: 30ch; font-size: var(--fs-body); line-height: 1.5; color: var(--c-grey-700); }
-
-  .sp-sec { padding-block: clamp(80px, 40px + 9vw, 200px); }
-  .sp-sec-tight { padding-top: 0; }
-  .sp-grey { background: var(--sp-soft); padding-block: clamp(72px, 40px + 5vw, 112px); }
-  .sp-head { display: grid; gap: var(--sp-6); justify-items: center; text-align: center; }
-  .sp-head-gap { margin-bottom: clamp(40px, 24px + 3vw, 64px); gap: var(--sp-5); }
-  .sp-statement { max-width: 30ch; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.375rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
-
-  .sp-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-7) var(--sp-5); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 834px) { .sp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .sp-cards li { display: grid; }
-  .sp-card { display: grid; gap: var(--sp-3); align-content: start; }
-  .sp-card-frame { aspect-ratio: 4 / 3; margin-bottom: var(--sp-3); overflow: hidden; }
-  .sp-card-frame img { transition: transform 800ms var(--ease-out); }
-  .sp-card:hover .sp-card-frame img { transform: scale(1.04); }
-  .sp-card-title { font-size: var(--fs-h4); font-weight: 600; line-height: 1.3; }
-  .sp-card-text { font-size: var(--fs-small); line-height: 1.55; color: var(--c-grey-700); }
-  .sp-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sp-pills span { padding: 4px 10px; border-radius: 999px; background: var(--sp-soft); font-size: var(--fs-xs); font-weight: 500; color: var(--c-ink); }
-  .sp-more { display: inline-flex; align-items: center; gap: 6px; margin-top: var(--sp-2); font-size: var(--fs-small); font-weight: 600; transition: gap var(--t); }
-  .sp-card:hover .sp-more, .sp-news-lead:hover .sp-more { gap: 10px; }
-
-  .sp-row { display: grid; gap: var(--sp-7); grid-template-columns: minmax(0, 1fr); align-items: center; }
-  @media (min-width: 1024px) { .sp-row { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-9); } }
-  .sp-row-copy { display: grid; gap: var(--sp-5); justify-items: start; }
-  .sp-row-lead { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.01em; }
-  .sp-row-text { color: var(--c-grey-700); line-height: 1.6; }
-  .sp-row-frame { aspect-ratio: 1600 / 750; box-sizing: content-box; }
-
-  .sp-bento { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 834px) { .sp-bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sp-b0, .sp-b3 { grid-column: span 2; } }
-  .sp-bento li { display: grid; }
-  .sp-tile { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: var(--sp-6) var(--sp-4); min-height: 220px; padding: clamp(24px, 3vw, 32px); border-radius: 24px; background: var(--c-white); box-shadow: var(--sp-ring); transition: box-shadow var(--t), transform var(--t), background var(--t), color var(--t); }
-  .sp-tile-icon { grid-column: 1 / -1; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--sp-soft); color: var(--c-black); }
-  .sp-tile-icon .icon { width: 26px; height: 26px; }
-  .sp-tile-label { align-self: end; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
-  .sp-tile-arrow { align-self: end; width: 24px; height: 24px; transition: transform var(--t); }
-  .sp-tile:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(103, 103, 103, .14), 0 14px 32px rgba(0, 0, 0, .08); }
-  .sp-tile:hover .sp-tile-arrow { transform: translateX(5px); }
-  .sp-tile-gold { background: var(--c-gold); color: var(--c-black); }
-  .sp-tile-gold .sp-tile-icon { background: rgba(255, 255, 255, .45); }
-  .sp-tile-black, .sp-tile-ink { background: var(--c-black); color: var(--c-white); }
-  .sp-tile-black .sp-tile-icon, .sp-tile-ink .sp-tile-icon { background: rgba(255, 255, 255, .1); color: var(--c-gold); }
-  .sp-tile-ink { background: var(--c-ink); }
-  @media (max-width: 639px) { .sp-tile { min-height: 0; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: none; align-items: center; } .sp-tile-icon { grid-column: auto; width: 44px; height: 44px; } .sp-tile-label, .sp-tile-arrow { align-self: center; } .sp-tile-label { font-size: var(--fs-body); } }
-
-  .sp-news-lead { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); align-items: center; padding: 10px; margin-bottom: var(--sp-6); border-radius: 32px; background: var(--c-white); box-shadow: var(--sp-ring); transition: box-shadow var(--t); }
-  @media (min-width: 1024px) { .sp-news-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-7); } }
-  .sp-news-lead:hover { box-shadow: 0 0 0 1px rgba(103, 103, 103, .14), 0 14px 32px rgba(0, 0, 0, .08); }
-  .sp-news-photo { display: block; aspect-ratio: 16 / 10; border-radius: 24px; overflow: hidden; background: var(--sp-soft); }
-  .sp-news-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 800ms var(--ease-out); }
-  .sp-news-lead:hover .sp-news-photo img { transform: scale(1.03); }
-  .sp-news-body { display: grid; gap: var(--sp-4); justify-items: start; padding: var(--sp-4) var(--sp-5) var(--sp-5); }
-  @media (min-width: 1024px) { .sp-news-body { padding: var(--sp-5) var(--sp-6) var(--sp-5) 0; } }
-  .sp-news-title { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
-  .sp-news-text { color: var(--c-grey-700); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-  @media (min-width: 834px) { .sp-news-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-  .sp-close { padding-bottom: clamp(56px, 30px + 5vw, 112px); }
-  .sp-panel { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--sp-5); justify-items: center; text-align: center; padding: clamp(56px, 30px + 7vw, 128px) clamp(20px, 5vw, 64px); border-radius: 32px; background: var(--c-black); color: var(--c-white); }
-  .sp-panel-bg { position: absolute; inset: 0; z-index: -1; }
-  .sp-panel-bg img { width: 100%; height: 100%; object-fit: cover; }
-  .sp-panel-bg::after { content: ''; position: absolute; inset: 0; background: rgba(2, 10, 15, .72); }
-  .sp-panel-lead { max-width: 40ch; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); font-weight: 600; line-height: 1.45; hyphens: manual; }
-  .sp-panel-text { max-width: 56ch; color: #e2e2e2; line-height: 1.6; }
-  .sp-panel .btn-gold:hover { background: var(--c-white); border-color: var(--c-white); color: var(--c-black); }
-  .sp-panel :focus-visible { outline-color: var(--c-gold); }
-  .house-mark { display: inline-block; padding: 10px 12px; background: var(--c-white); border-radius: 16px; }
-  .house-mark img { display: block; width: 120px; height: auto; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sp-card:hover .sp-card-frame img, .sp-news-lead:hover .sp-news-photo img, .sp-tile:hover, .sp-tile:hover .sp-tile-arrow, .sp .btn:hover .icon-arrow { transform: none; }
-  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
+  .home-open { min-height: calc(100svh - var(--header-h)); display: flex; align-items: flex-end; }
+  .home-open .hero-bg::after { background: rgba(0, 0, 0, .5); }
+  .home-open-inner { padding-block: 120px clamp(72px, 10vh, 128px); display: grid; gap: var(--sp-5); }
+  .home-open-title { font-size: clamp(2rem, 0.8125rem + 3.36vw, 4.375rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; }
+  .home-open-lead { max-width: 44ch; font-size: var(--fs-lead); line-height: 1.45; color: #f0f0f0; }
+  .home-open { flex-direction: column; justify-content: flex-end; align-items: stretch; }
+  .home-open-inner { padding-bottom: var(--sp-7) !important; }
+  .home-actions { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .home-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1200px) { .home-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .home-actions li { display: grid; }
+  .act { display: grid; grid-template-rows: auto 1fr auto; gap: var(--sp-5); min-height: 240px; padding: var(--sp-6); border-radius: var(--radius-lg); transition: transform var(--t), background var(--t), color var(--t); }
+  .act-icon { width: 48px; height: 48px; }
+  .act-label { align-self: end; font-size: var(--fs-h3); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .act-arrow { width: 28px; height: 28px; transition: transform var(--t); }
+  .act:hover { transform: translateY(-4px); }
+  .act:hover .act-arrow { transform: translateX(6px); }
+  .act-gold { background: var(--c-gold); color: var(--c-black); }
+  .act-black { background: var(--c-black); color: var(--c-white); }
+  .act-black .act-icon { color: var(--c-gold); }
+  .act-ink { background: var(--c-ink); color: var(--c-white); }
+  .act-ink .act-icon { color: var(--c-gold); }
+  .act-light { background: var(--c-white); color: var(--c-black); box-shadow: inset 0 0 0 1.5px var(--c-black); }
+  .act-gold:hover { background: var(--c-black); color: var(--c-gold); }
+  .act-black:hover, .act-ink:hover { background: var(--c-gold); color: var(--c-black); }
+  .act-black:hover .act-icon, .act-ink:hover .act-icon { color: var(--c-black); }
+  .act-light:hover { background: var(--c-black); color: var(--c-white); }
+  @media (max-width: 639px) { .act { min-height: 0; grid-template-rows: none; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); padding: var(--sp-5); } .act-icon { width: 36px; height: 36px; } .act-label { align-self: center; font-size: var(--fs-h4); } }
+  .home-scroll { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; color: var(--c-white); transition: background var(--t), color var(--t); }
+  .home-scroll:hover { background: var(--c-white); color: var(--c-black); }
+  .stats-band { padding-block: clamp(96px, 60px + 8vw, 200px); }
+  .big-stats { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); margin: 0; text-align: center; }
+  @media (min-width: 834px) { .big-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .big-stats > div + div { border-left: 1px solid #3a3a3a; } }
+  .big-stats > div { display: grid; gap: var(--sp-4); justify-items: center; padding-inline: var(--sp-5); }
+  .big-stats .big-num { font-size: clamp(2.8125rem, 0.8125rem + 4.8vw, 6rem); color: var(--c-gold); }
+  .big-stats dd { margin: 0; max-width: 26ch; font-size: var(--fs-lead); line-height: 1.45; color: #d8d8d8; }
+  .home-mission .container { display: grid; gap: var(--sp-6); justify-items: start; }
+  .home-doors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) { .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .door { position: relative; display: flex; align-items: flex-end; min-height: clamp(420px, 60vw, 640px); border-radius: var(--radius-lg); overflow: hidden; color: var(--c-white); isolation: isolate; }
+  @media (min-width: 1024px) { .door { min-height: 680px; } }
+  .door-photo { position: absolute; inset: 0; z-index: -1; }
+  .door-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .door-photo::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .64); transition: background var(--t); }
+  .door:hover .door-photo img { transform: scale(1.06); }
+  .door:hover .door-photo::after { background: rgba(0, 0, 0, .72); }
+  .door-body { display: grid; gap: var(--sp-4); padding: clamp(24px, 3vw, 40px); }
+  .door-title { display: inline-flex; align-items: center; gap: 14px; font-size: clamp(1.8125rem, 0.8125rem + 2.4vw, 2.8125rem); line-height: 1; letter-spacing: -0.02em; }
+  .door-title .icon { width: 32px; height: 32px; transition: transform var(--t); }
+  .door:hover .door-title .icon { transform: translateX(6px); }
+  .door-lead { font-size: var(--fs-small); line-height: 1.55; color: var(--c-white); }
+  .door-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .door-links span { padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; }
+  .news-lead { display: grid; gap: var(--sp-5); grid-template-columns: minmax(0, 1fr); align-items: center; margin-bottom: var(--sp-7); }
+  @media (min-width: 1024px) { .news-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--sp-8); } }
+  .news-lead-photo { display: block; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; }
+  .news-lead-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .7, .2, 1); }
+  .news-lead:hover .news-lead-photo img { transform: scale(1.04); }
+  .news-lead-body { display: grid; gap: var(--sp-4); justify-items: start; }
+  .news-date { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: var(--fs-small); color: var(--c-grey-700); }
+  .news-lead-title { font-size: var(--fs-h2); line-height: 1.12; letter-spacing: -0.02em; transition: color var(--t); }
+  .news-lead:hover .news-lead-title { color: var(--c-grey-600); }
+  .news-lead:hover .link-arrow { gap: 12px; }
+  .news-lead-text { color: var(--c-grey-700); font-size: var(--fs-lead); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (min-width: 834px) { .news-more { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .house-mark { display: inline-block; padding: 16px 20px; background: var(--c-white); border-radius: var(--radius-lg); }
+  .house-mark img { display: block; width: 220px; height: auto; }
 </style>
