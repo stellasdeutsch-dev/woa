@@ -132,7 +132,7 @@ const ACTIONS = [
   .home-open { min-height: calc(100svh - var(--header-h)); display: flex; align-items: flex-end; }
   .home-open .hero-bg::after { background: rgba(0, 0, 0, .5); }
   .home-open-inner { padding-block: 120px clamp(72px, 10vh, 128px); display: grid; gap: var(--sp-5); }
-  .home-open-title { font-size: clamp(2.5rem, 1rem + 4.2vw, 5.5rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; }
+  .home-open-title { font-size: clamp(2rem, 0.8125rem + 3.36vw, 4.375rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; }
   .home-open-lead { max-width: 44ch; font-size: var(--fs-lead); line-height: 1.45; color: #f0f0f0; }
   .home-open { flex-direction: column; justify-content: flex-end; align-items: stretch; }
   .home-open-inner { padding-bottom: var(--sp-7) !important; }
@@ -163,7 +163,7 @@ const ACTIONS = [
   .big-stats { display: grid; gap: var(--sp-8); grid-template-columns: minmax(0, 1fr); margin: 0; text-align: center; }
   @media (min-width: 834px) { .big-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .big-stats > div + div { border-left: 1px solid #3a3a3a; } }
   .big-stats > div { display: grid; gap: var(--sp-4); justify-items: center; padding-inline: var(--sp-5); }
-  .big-stats .big-num { font-size: clamp(3.5rem, 1rem + 6vw, 7.5rem); color: var(--c-gold); }
+  .big-stats .big-num { font-size: clamp(2.8125rem, 0.8125rem + 4.8vw, 6rem); color: var(--c-gold); }
   .big-stats dd { margin: 0; max-width: 26ch; font-size: var(--fs-lead); line-height: 1.45; color: #d8d8d8; }
   .home-mission .container { display: grid; gap: var(--sp-6); justify-items: start; }
   .home-doors { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-4); grid-template-columns: minmax(0, 1fr); }
@@ -176,7 +176,7 @@ const ACTIONS = [
   .door:hover .door-photo img { transform: scale(1.06); }
   .door:hover .door-photo::after { background: rgba(0, 0, 0, .72); }
   .door-body { display: grid; gap: var(--sp-4); padding: clamp(24px, 3vw, 40px); }
-  .door-title { display: inline-flex; align-items: center; gap: 14px; font-size: clamp(2.25rem, 1rem + 3vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; }
+  .door-title { display: inline-flex; align-items: center; gap: 14px; font-size: clamp(1.8125rem, 0.8125rem + 2.4vw, 2.8125rem); line-height: 1; letter-spacing: -0.02em; }
   .door-title .icon { width: 32px; height: 32px; transition: transform var(--t); }
   .door:hover .door-title .icon { transform: translateX(6px); }
   .door-lead { font-size: var(--fs-small); line-height: 1.55; color: var(--c-white); }
